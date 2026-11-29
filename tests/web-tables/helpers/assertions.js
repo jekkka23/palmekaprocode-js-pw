@@ -1,3 +1,6 @@
+
+
+
 import { expect } from "@playwright/test";
 // import подключает именованный экспорт expect. Фигурные скобки выбирают его из пакета после from.
 // expect начинает проверку Playwright. Следующий метод после точки уточнит, какой результат мы ждем.
@@ -36,3 +39,4 @@ export async function assertSingleSearchResult(table, record) {
   // await дожидается обеих текстовых проверок до завершения текущего шага.
 }
 // Здесь заканчивается функция assertSingleSearchResult().
+

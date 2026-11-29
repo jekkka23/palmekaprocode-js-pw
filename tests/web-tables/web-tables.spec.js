@@ -1,3 +1,5 @@
+
+
 import { test } from "@playwright/test";
 // import подключает test из пакета @playwright/test. Фигурные скобки выбирают экспорт с именем test, from указывает, откуда его взять.
 // Через test объявим два теста, через его метод describe объединим их в группу.
