@@ -2,8 +2,11 @@ import { test, expect } from "@playwright/test";
 // Подключаем шаги и ассерты.
 import { WebTablesPage } from "../pages/web_tables_page.js";
 // Подключаем страницу таблицы.
-export async function runRecordCase(page, data) {
-// Экспортируем флоу с записью из спеки.
+import { mariaRecord } from "./test_data.js";
+// Берем данные сотрудника из соседнего файла.
+
+export async function runRecordCase(page, data = mariaRecord) {
+  // Когда спека передает только page, параметр data получает запись Марии.
   const table = new WebTablesPage(page);
   // Создаем объект страницы для текущей вкладки.
   await test.step("Шаг 1. Открыть веб-таблицу", async () => {
@@ -15,9 +18,23 @@ export async function runRecordCase(page, data) {
   });
   // Завершаем первый шаг.
   await test.step("Шаг 2. Создать запись", async () => {
-  // Начинаем подготовку тестовых данных.
-    await table.addRecord(data);
-    // Заполняем форму и сохраняем строку.
+    // Весь ввод выполняем внутри одного шага.
+    await table.addButton.click();
+    // Открываем форму новой записи.
+    await table.firstName.fill(data.firstName);
+    // Вводим имя сотрудника.
+    await table.lastName.fill(data.lastName);
+    // Вводим фамилию.
+    await table.email.fill(data.email);
+    // Вводим почту, по которой будем искать строку.
+    await table.age.fill(data.age);
+    // Заполняем обязательное поле возраста.
+    await table.salary.fill(data.salary);
+    // Заполняем обязательное поле зарплаты.
+    await table.department.fill(data.department);
+    // Вводим отдел.
+    await table.saveButton.click();
+    // Сохраняем запись, чтобы она появилась в таблице.
   });
   // Завершаем второй шаг.
   await test.step("Шаг 3. Проверить новую строку", async () => {

@@ -30,26 +30,6 @@ export class WebTablesPage {
     // Открываем тренажер. Вход уже сделала функция login в спеке.
   }
   // Завершаем метод open.
-  async addRecord(data) {
-  // Получаем данные новой строки из спеки.
-    await this.addButton.click();
-    // Открываем форму создания записи.
-    await this.firstName.fill(data.firstName);
-    // Вводим имя.
-    await this.lastName.fill(data.lastName);
-    // Вводим фамилию.
-    await this.email.fill(data.email);
-    // Вводим почту для поиска строки.
-    await this.age.fill(data.age);
-    // Вводим возраст.
-    await this.salary.fill(data.salary);
-    // Вводим зарплату.
-    await this.department.fill(data.department);
-    // Вводим отдел.
-    await this.saveButton.click();
-    // Сохраняем запись в таблице этой страницы.
-  }
-  // Завершаем метод addRecord.
   rowWithEmail(email) {
   // Получаем почту записи, которую надо проверить.
     return this.page.locator(`xpath=//tr[td[text()='${email}']]`);
