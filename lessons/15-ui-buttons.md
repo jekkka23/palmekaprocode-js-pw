@@ -17,7 +17,7 @@
 Откройте https://palmekaprocode.ru/practice/buttons под учебным аккаунтом. В Elements найдите button с id single-click, double-click и right-click, а также блок button-result.
 
 - Создайте tests/buttons/pages и tests/buttons/helpers.
-- Проверьте, что предыдущий UI-тест проходит. В начале его спеки стоит await login(page) из tests/helpers/login.js.
+- Запустите спеку веб-таблицы из предыдущего урока. Обе проверки должны пройти, итог - 2 passed.
 - Конфиг Playwright и вход не копируйте в новую спеку.
 
 ## Новые термины
