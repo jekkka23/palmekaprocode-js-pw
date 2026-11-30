@@ -2,23 +2,28 @@
 
 [Открыть урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-frames)
 
-## Зачем это нужно в автотесте
+## Цель урока
 
 XPath основной страницы не проходит внутрь iframe. Тест сначала найдет сам iframe по XPath, перейдет в его DOM через frameLocator и проверит заголовок внутри.
 
-- Подготовить нужное состояние
-- Выполнить действие через XPath
-- Сравнить наблюдаемый результат с ожиданием
+- Проверить, что xPath находит текст внутри iframe
 
 ## Что подготовить
 
-Продолжайте в palmekaprocode-js-pw после browser alert. Откройте DevTools и найдите iframe с id frame-one; его содержимое находится в отдельном документе.
+Продолжайте в корне palmekaprocode-js-pw. Из предыдущих уроков нужны playwright.config.js с проектом chromium и tests/helpers/login.js для входа.
 
-Откройте https://palmekaprocode.ru/practice/frames под учебным аккаунтом. Найдите iframe с id frame-one, раскройте его документ в Elements и найдите h1 с id frame-heading.
+Откройте https://palmekaprocode.ru/practice/frames под учебным аккаунтом. Сравните элементы экрана с XPath в первом файле. Создайте папки tests/frames/pages и tests/frames/helpers.
 
-- Создайте tests/frames/pages и tests/frames/helpers.
-- Проверьте, что предыдущий UI-тест проходит. В начале его спеки стоит await login(page) из tests/helpers/login.js.
-- Конфиг Playwright и вход не копируйте в новую спеку.
+## Какие файлы понадобятся
+
+Пишите файлы в указанном порядке.
+
+В разборе 4 файла.
+
+1. [tests/frames/pages/frames_page.js](../tests/frames/pages/frames_page.js) - FramesPage хранит локаторы тренажера "iframe" и действия, которые выполняет пользователь.
+2. [tests/frames/helpers/assertions.js](../tests/frames/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertFrameContent.
+3. [tests/frames/helpers/functions_frames.js](../tests/frames/helpers/functions_frames.js) - Флоу проверки "XPath находит текст внутри iframe". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+4. [tests/frames/frames.spec.js](../tests/frames/frames.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
 
 ## Новые термины
 
@@ -28,29 +33,47 @@ page.frameLocator получает XPath самого iframe. Затем locator
 - **frameLocator**: переход Playwright в DOM найденного iframe.
 - **Внутренний XPath**: выражение, которое выполняется уже внутри фрейма после frameLocator.
 
-## Первый файл: tests/frames/pages/frames_page.js
+## Файл 1 из 4. tests/frames/pages/frames_page.js
 
-Создайте страницу тренажера. Все ее локаторы начинаются с xpath=; нужные атрибуты и текст найдены в DOM этого экрана.
+FramesPage хранит локаторы тренажера "iframe" и действия, которые выполняет пользователь.
+
+- Объявите класс FramesPage. В constructor сохраните page и опишите элементы: heading, frame, frameHeading.
+- Затем напишите методы open. Все действия этого экрана будут доступны через один объект.
 
 [Открыть готовый файл](../tests/frames/pages/frames_page.js)
 
-## Второй файл: tests/frames/helpers/functions_frames.js
+## Файл 2 из 4. tests/frames/helpers/assertions.js
 
-Хелпер дает шагам имена и проверяет результат после действия страницы.
+Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertFrameContent.
+
+- Подключите expect из @playwright/test.
+- По порядку объявите функции assertPageOpen, assertFrameContent. Параметры связывают наблюдаемый результат с данными конкретного флоу.
+
+[Открыть готовый файл](../tests/frames/helpers/assertions.js)
+
+## Файл 3 из 4. tests/frames/helpers/functions_frames.js
+
+Флоу проверки "XPath находит текст внутри iframe". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+
+- Подключите зависимости готовых файлов. Объявите функцию runFramesCase с двумя параметрами. Первый параметр, page, приходит из фикстуры Playwright. Второй, test, нужен для вызовов test.step.
+- Запишите шаги по порядку: Шаг 1. Войти и открыть тренажер. Шаг 2. Проверить содержимое фрейма.
 
 [Открыть готовый файл](../tests/frames/helpers/functions_frames.js)
 
-## Третий файл: tests/frames/frames.spec.js
+## Файл 4 из 4. tests/frames/frames.spec.js
 
-Спека содержит один самостоятельный test и вызывает только хелпер своего тренажера.
+Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+
+- Импортируйте test и функцию каждого флоу.
+- Внутри test.describe объявите тесты: "XPath находит текст внутри iframe". В теле каждого вызовите соответствующий флоу с await.
 
 [Открыть готовый файл](../tests/frames/frames.spec.js)
 
 ## Как запустить и что увидеть
 
-Сохраните три файла. В корне palmekaprocode-js-pw выполните npx playwright test tests/frames/frames.spec.js --project=chromium --reporter=list.
+Сначала выполните команду списка тестов. Затем запустите спеку. После успешных шагов терминал выведет названия проверок и общий результат.
 
-В начале спека вызывает login из файла tests/helpers/login.js. Хелпер сам открывает /login и входит. Последняя строка успешного запуска - 1 passed. В первом iframe тест найдет заголовок "Первый фрейм".
+- Внутри iframe виден заголовок "Первый фрейм".
 
 ```text
 1 passed
@@ -58,18 +81,41 @@ page.frameLocator получает XPath самого iframe. Затем locator
 
 ## Команды для копирования
 
-Выполняйте команды из корня palmekaprocode-js-pw. Копируйте строку целиком, без текста пояснения.
+Выполняйте команды из корня palmekaprocode-js-pw.
 
-**Запустить тест этого урока**
+**Посмотреть найденные тесты**
+
+```bash
+npx playwright test tests/frames/frames.spec.js --project=chromium --list
+```
+
+**Запустить спеку**
 
 ```bash
 npx playwright test tests/frames/frames.spec.js --project=chromium --reporter=list
 ```
 
+**Запустить последовательно в видимом браузере**
+
+```bash
+npx playwright test tests/frames/frames.spec.js --project=chromium --headed --workers=1 --reporter=list
+```
+
 ## Что поменять для проверки понимания
 
-Меняйте одну строку за раз. Сначала предскажите шаг и итог, затем запустите ту же команду и верните исходный код.
+Перед запуском предскажите, какой ассерт перестанет проходить.
 
-- В frameLocator замените frame-one на frame-two. Внутри второго фрейма нет h1 с id frame-heading, шаг 3 упадет: 1 passed и 1 failed.
-- Верните iframe. В XPath внутреннего h1 замените frame-heading на missing-heading. Шаг 3 упадет: 1 passed и 1 failed.
-- Верните оба id: 1 passed.
+- В tests/frames/helpers/assertions.js замените toHaveText("Первый фрейм") на toHaveText("Другой фрейм"). Запустите спеку. XPath войдет в нужный iframe, но его заголовок не совпадет с ожиданием. Итог - 1 failed.
+- Верните исходную строку. Запустите спеку еще раз. Действие и проверка снова согласованы, итог - 1 passed.
+
+## Домашнее задание
+
+Самостоятельно расширьте проверку тренажера.
+
+- Создайте отдельный тест для iframe с id frame-two.
+- Через frameLocator и XPath найдите h2 с id frame-text и проверьте "Второй фрейм".
+- Локаторы и действия поместите в страницу, ожидания - в assertions.js. Для новой независимой проверки заведите собственный флоу и test в этой же спеке. Отдельный запуск по ее названию должен дать 1 passed.
+
+## Практика
+
+Повторите действие вручную на тренажере "Фреймы". Сравните исходное состояние, действие и результат с шагами соответствующего флоу.

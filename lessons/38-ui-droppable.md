@@ -2,23 +2,28 @@
 
 [Открыть урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-droppable)
 
-## Зачем это нужно в автотесте
+## Цель урока
 
 Зона сброса должна реагировать только после переноса источника. Проверим текст и класс целевой области после dragTo.
 
-- Подготовить нужное состояние
-- Выполнить действие через XPath
-- Сравнить наблюдаемый результат с ожиданием
+- Проверить, что зона принимает перетащенный элемент
 
 ## Что подготовить
 
-Продолжайте после изменения размера. Осмотрите исходный элемент и целевую область.
+Продолжайте в корне palmekaprocode-js-pw. Из предыдущих уроков нужны playwright.config.js с проектом chromium и tests/helpers/login.js для входа.
 
-Откройте https://palmekaprocode.ru/practice/droppable под учебным аккаунтом. Найдите div с id drag-source и div с id drop-zone. До действия зона показывает Перетащите сюда.
+Откройте https://palmekaprocode.ru/practice/droppable под учебным аккаунтом. Сравните элементы экрана с XPath в первом файле. Создайте папки tests/droppable/pages и tests/droppable/helpers.
 
-- Создайте tests/droppable/pages и tests/droppable/helpers.
-- Проверьте, что предыдущий UI-тест проходит. В начале его спеки стоит await login(page) из tests/helpers/login.js.
-- Конфиг Playwright и вход не копируйте в новую спеку.
+## Какие файлы понадобятся
+
+Пишите файлы в указанном порядке.
+
+В разборе 4 файла.
+
+1. [tests/droppable/pages/droppable_page.js](../tests/droppable/pages/droppable_page.js) - DroppablePage хранит локаторы тренажера "зона сброса" и действия, которые выполняет пользователь.
+2. [tests/droppable/helpers/assertions.js](../tests/droppable/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertDropAccepted.
+3. [tests/droppable/helpers/functions_droppable.js](../tests/droppable/helpers/functions_droppable.js) - Флоу проверки "зона принимает перетащенный элемент". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+4. [tests/droppable/droppable.spec.js](../tests/droppable/droppable.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
 
 ## Новые термины
 
@@ -28,29 +33,47 @@
 - **drop-zone**: область, которая получает событие drop.
 - **toHaveClass**: проверка класса элемента после изменения состояния.
 
-## Первый файл: tests/droppable/pages/droppable_page.js
+## Файл 1 из 4. tests/droppable/pages/droppable_page.js
 
-Создайте страницу тренажера. Все ее локаторы начинаются с xpath=; нужные атрибуты и текст найдены в DOM этого экрана.
+DroppablePage хранит локаторы тренажера "зона сброса" и действия, которые выполняет пользователь.
+
+- Объявите класс DroppablePage. В constructor сохраните page и опишите элементы: heading, source, zone.
+- Затем напишите методы open, dropSource. Все действия этого экрана будут доступны через один объект.
 
 [Открыть готовый файл](../tests/droppable/pages/droppable_page.js)
 
-## Второй файл: tests/droppable/helpers/functions_droppable.js
+## Файл 2 из 4. tests/droppable/helpers/assertions.js
 
-Хелпер дает шагам имена и проверяет результат после действия страницы.
+Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertDropAccepted.
+
+- Подключите expect из @playwright/test.
+- По порядку объявите функции assertPageOpen, assertDropAccepted. Параметры связывают наблюдаемый результат с данными конкретного флоу.
+
+[Открыть готовый файл](../tests/droppable/helpers/assertions.js)
+
+## Файл 3 из 4. tests/droppable/helpers/functions_droppable.js
+
+Флоу проверки "зона принимает перетащенный элемент". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+
+- Подключите зависимости готовых файлов. Объявите функцию runDroppableCase с двумя параметрами. Первый параметр, page, приходит из фикстуры Playwright. Второй, test, нужен для вызовов test.step.
+- Запишите шаги по порядку: Шаг 1. Войти и открыть тренажер. Шаг 2. Переместить элемент в зону сброса. Шаг 3. Проверить результат.
 
 [Открыть готовый файл](../tests/droppable/helpers/functions_droppable.js)
 
-## Третий файл: tests/droppable/droppable.spec.js
+## Файл 4 из 4. tests/droppable/droppable.spec.js
 
-Спека содержит один самостоятельный test и вызывает только хелпер своего тренажера.
+Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+
+- Импортируйте test и функцию каждого флоу.
+- Внутри test.describe объявите тесты: "зона принимает перетащенный элемент". В теле каждого вызовите соответствующий флоу с await.
 
 [Открыть готовый файл](../tests/droppable/droppable.spec.js)
 
 ## Как запустить и что увидеть
 
-Сохраните три файла. В корне palmekaprocode-js-pw выполните npx playwright test tests/droppable/droppable.spec.js --project=chromium --reporter=list.
+Сначала выполните команду списка тестов. Затем запустите спеку. После успешных шагов терминал выведет названия проверок и общий результат.
 
-В начале спека вызывает login из файла tests/helpers/login.js. Хелпер сам открывает /login и входит. Последняя строка успешного запуска - 1 passed. Зона покажет Элемент принят и получит класс dropped.
+- После сброса в зоне появляется "Элемент принят", у зоны есть класс dropped.
 
 ```text
 1 passed
@@ -58,18 +81,41 @@
 
 ## Команды для копирования
 
-Выполняйте команды из корня palmekaprocode-js-pw. Копируйте строку целиком, без текста пояснения.
+Выполняйте команды из корня palmekaprocode-js-pw.
 
-**Запустить тест этого урока**
+**Посмотреть найденные тесты**
+
+```bash
+npx playwright test tests/droppable/droppable.spec.js --project=chromium --list
+```
+
+**Запустить спеку**
 
 ```bash
 npx playwright test tests/droppable/droppable.spec.js --project=chromium --reporter=list
 ```
 
+**Запустить последовательно в видимом браузере**
+
+```bash
+npx playwright test tests/droppable/droppable.spec.js --project=chromium --headed --workers=1 --reporter=list
+```
+
 ## Что поменять для проверки понимания
 
-Меняйте одну строку за раз. Сначала предскажите шаг и итог, затем запустите ту же команду и верните исходный код.
+Перед запуском предскажите, какой ассерт перестанет проходить.
 
-- Замените XPath зоны на id missing-zone. Шаг 2 упадет при dragTo: 1 passed и 1 failed.
-- Верните XPath и замените ожидаемый текст на Элемент отклонен. Шаг 3 упадет: 1 passed и 1 failed.
-- Верните текст: 1 passed.
+- В tests/droppable/helpers/assertions.js замените toHaveText("Элемент принят") на toHaveText("Перенос отменен"). Запустите спеку. Цель покажет успешный прием элемента. Итог - 1 failed.
+- Верните исходную строку. Запустите спеку еще раз. Действие и проверка снова согласованы, итог - 1 passed.
+
+## Домашнее задание
+
+Самостоятельно расширьте проверку тренажера.
+
+- Добавьте XPath кнопки reset-drop.
+- После успешного переноса нажмите Сбросить и проверьте исходный текст зоны без класса dropped.
+- Локаторы и действия поместите в страницу, ожидания - в assertions.js. Для новой независимой проверки заведите собственный флоу и test в этой же спеке. Отдельный запуск по ее названию должен дать 1 passed.
+
+## Практика
+
+Повторите действие вручную на тренажере "Зона сброса". Сравните исходное состояние, действие и результат с шагами соответствующего флоу.

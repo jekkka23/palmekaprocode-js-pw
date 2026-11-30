@@ -1,38 +1,37 @@
-import { test, expect } from "@playwright/test";
-// Подключаем именованные шаги и проверки.
+import { login } from "../../helpers/login.js";
+// Берем общий login. Передадим ему вкладку текущего теста, чтобы следующие действия выполнялись после входа.
 import { BrokenResourcesPage } from "../pages/broken_links_page.js";
-// Подключаем страницу тренажера.
-export async function runBrokenResourcesCase(page) {
-// Экспортируем один законченный флоу.
+// Импортируем BrokenResourcesPage из модуля после from. Относительный путь отсчитывается от этого файла.
+import { assertPageOpen, assertImageLoaded } from "./assertions.js";
+// Импортируем assertPageOpen, assertImageLoaded из модуля после from. Относительный путь отсчитывается от этого файла.
+
+export async function runImageCase(page, test) {
+  // Экспортируем runImageCase. Функция получает фикстуру из спеки и test для именованных шагов.
   const screen = new BrokenResourcesPage(page);
-  // Создаем объект страницы для вкладки теста.
-  await test.step("Шаг 1. Открыть Битые ссылки и изображения", async () => {
-  // Начинаем проверку нужного экрана.
+  // new создает объект страницы для page текущего теста. Переменная сохранит его до конца флоу.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
+    await login(page);
+    // Входим под учебным аккаунтом. await дожидается открытия кабинета в этой вкладке.
     await screen.open();
-    // Открываем тренажер.
-    await expect(screen.heading).toBeVisible();
-    // Проверяем заголовок страницы.
+    // Открываем страницу тренажера в той же вкладке, в которой выполнили вход.
+    await assertPageOpen(screen);
+    // Вызываем assertPageOpen из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем первый шаг.
-  await test.step("Шаг 2. Выполнить действие: Битые ссылки и изображения", async () => {
-  // Начинаем действие на экране.
-    await screen.act();
-    // Выполняем действия через страницу.
+  // Закрываем функцию шага и вызов test.step.
+
+  await test.step("Шаг 2. Проверить ресурс", async () => {
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
+    await assertImageLoaded(screen);
+    // Вызываем assertImageLoaded из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 2. Проверить ресурс - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем второй шаг.
-  await test.step("Шаг 3. Проверить результат: Битые ссылки и изображения", async () => {
-  // Начинаем проверку наблюдаемого результата.
-    await expect(screen.validImage).toHaveJSProperty("complete", true);
-// Дожидаемся завершения загрузки рабочего файла.
-    const width = await screen.validImage.evaluate((image) => image.naturalWidth);
-// Читаем фактическую ширину рабочего изображения.
-    expect(width).toBeGreaterThan(0);
-// Проверяем, что файл действительно загрузился.
-    await expect(screen.brokenImage).toHaveJSProperty("naturalWidth", 0);
-// Проверяем, что битая картинка не загрузилась.
-    await expect(screen.brokenLink).toHaveAttribute("href", "/practice/page-does-not-exist");
-// Проверяем адрес битой ссылки.
-  });
-  // Завершаем третий шаг.
+  // Закрываем функцию шага и вызов test.step.
 }
-// Завершаем хелпер.
+// Здесь заканчивается функция runImageCase.

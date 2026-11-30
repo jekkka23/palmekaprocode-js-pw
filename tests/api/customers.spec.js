@@ -1,24 +1,16 @@
-import { test, expect } from "@playwright/test";
-// Подключаем запуск теста и проверки Playwright.
-test("API возвращает активных клиентов", async ({ request }) => {
-// request отправляет HTTP-реквест без открытия браузерной страницы.
-  const token = process.env.TRAINING_API_TOKEN;
-  // Читаем токен из переменной окружения, а не из файла с кодом.
-  expect(token, "Сначала задайте TRAINING_API_TOKEN").toBeTruthy();
-  // Если токен забыли, тест упадет здесь с понятным сообщением.
-  const response = await request.get("/api/training/customers?active=true", {
-  // Отправляем GET только для активных клиентов относительно baseURL.
-    headers: { Authorization: "Bearer " + token },
-    // Передаем личный токен в заголовке Authorization.
+import { test } from "@playwright/test";
+// Именованный импорт test из @playwright/test позволяет зарегистрировать группу и ее независимые проверки.
+import { checkActiveCustomers } from "./helpers/functions_customers.js";
+// Импортируем checkActiveCustomers из модуля после from. Относительный путь отсчитывается от этого файла.
+
+test.describe("Учебный REST API", () => {
+  // describe объединяет проверки одной темы. Функция после названия регистрирует тесты этой группы.
+  test("API возвращает активных клиентов", async ({ request }) => {
+    // Первый аргумент - название теста. Из фикстур в фигурных скобках берем request для HTTP-вызовов.
+    // Запись в круглых скобках разбирает объект фикстур. async позволяет остановиться на await, пока флоу не закончит работу.
+    await checkActiveCustomers(request, test);
+    // Передаем текущую фикстуру и test в полный флоу. await вернет управление спеке после всех его шагов.
   });
-  // Дожидаемся HTTP-респонса сервера.
-  expect(response.status()).toBe(200);
-  // Успешное чтение должно вернуть статус 200.
-  const body = await response.json();
-  // Превращаем JSON ответа в JavaScript-объект.
-  expect(body.items.length).toBeGreaterThan(0);
-  // У учебного аккаунта в исходном наборе есть активные клиенты.
-  expect(body.items.every((item) => item.active === true)).toBe(true);
-  // Проверяем active у каждого клиента, а не только у первого.
+  // Закрываем функцию одного теста и вызов test().
 });
-// Завершаем самостоятельный API-тест.
+// Завершаем группу test.describe.

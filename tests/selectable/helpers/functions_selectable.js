@@ -1,44 +1,51 @@
-import { test, expect } from "@playwright/test";
-// Подключаем шаги и проверки.
+import { login } from "../../helpers/login.js";
+// Берем общий login. Передадим ему вкладку текущего теста, чтобы следующие действия выполнялись после входа.
 import { SelectablePage } from "../pages/selectable_page.js";
-// Подключаем страницу тренажера.
-export async function runSelectableCase(page) {
-// Экспортируем один самостоятельный флоу.
+// Импортируем SelectablePage из модуля после from. Относительный путь отсчитывается от этого файла.
+import { assertEmptySelection, assertTwoSelected, assertThirdSelected } from "./assertions.js";
+// Импортируем assertEmptySelection, assertTwoSelected, assertThirdSelected из модуля после from. Относительный путь отсчитывается от этого файла.
+
+export async function runSelectableCase(page, test) {
+  // Экспортируем runSelectableCase. Функция получает фикстуру из спеки и test для именованных шагов.
   const selection = new SelectablePage(page);
-  // Создаем объект страницы для текущей вкладки.
-  await test.step("Шаг 1. Проверить пустой выбор", async () => {
-  // Начинаем проверку исходного состояния.
+  // new создает объект страницы для page текущего теста. Переменная сохранит его до конца флоу.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
+    await login(page);
+    // Входим под учебным аккаунтом. await дожидается открытия кабинета в этой вкладке.
     await selection.open();
-    // Открываем тренажер.
-    await expect(selection.heading).toBeVisible();
-    // Проверяем заголовок страницы.
-    await expect(selection.result).toHaveText("Ничего");
-    // До кликов ничего не выбрано.
+    // Открываем страницу тренажера в той же вкладке, в которой выполнили вход.
+    await assertEmptySelection(selection);
+    // Вызываем assertEmptySelection из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем первый шаг.
+  // Закрываем функцию шага и вызов test.step.
+
   await test.step("Шаг 2. Выбрать два элемента", async () => {
-  // Начинаем проверку множественного выбора.
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await selection.chooseFirstAndThird();
     // Выбираем первый и третий пункты.
-    await expect(selection.first).toHaveAttribute("aria-pressed", "true");
-    // Первый пункт помечен как выбранный.
-    await expect(selection.third).toHaveAttribute("aria-pressed", "true");
-    // Третий пункт тоже выбран.
-    await expect(selection.result).toHaveText("1, 3");
-    // Итоговая строка содержит оба номера.
+    await assertTwoSelected(selection);
+    // Вызываем assertTwoSelected из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 2. Выбрать два элемента - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем второй шаг.
+  // Закрываем функцию шага и вызов test.step.
+
   await test.step("Шаг 3. Снять первый элемент", async () => {
-  // Начинаем проверку повторного клика.
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await selection.removeFirst();
     // Снимаем только первый пункт.
-    await expect(selection.first).toHaveAttribute("aria-pressed", "false");
-    // Первый пункт больше не выбран.
-    await expect(selection.third).toHaveAttribute("aria-pressed", "true");
-    // Третий пункт остается выбранным.
-    await expect(selection.result).toHaveText("3");
-    // В итоге остался один номер.
+    await assertThirdSelected(selection);
+    // Вызываем assertThirdSelected из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 3. Снять первый элемент - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем третий шаг.
+  // Закрываем функцию шага и вызов test.step.
 }
-// Завершаем хелпер.
+// Здесь заканчивается функция runSelectableCase.

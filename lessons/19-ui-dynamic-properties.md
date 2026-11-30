@@ -2,23 +2,28 @@
 
 [Открыть урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-dynamic-properties)
 
-## Зачем это нужно в автотесте
+## Цель урока
 
 Элементы могут стать доступными спустя несколько секунд. Тест должен ждать конкретное состояние, а не спать фиксированное время: проверим доступность одной кнопки и появление другой.
 
-- Подготовить нужное состояние
-- Выполнить действие через XPath
-- Сравнить наблюдаемый результат с ожиданием
+- Проверить, что кнопки становятся доступными без паузы
 
 ## Что подготовить
 
-Продолжайте в palmekaprocode-js-pw после урока файлов. Откройте тренажер и посмотрите, как кнопки меняются через 2 и 5 секунд после загрузки.
+Продолжайте в корне palmekaprocode-js-pw. Из предыдущих уроков нужны playwright.config.js с проектом chromium и tests/helpers/login.js для входа.
 
-Откройте https://palmekaprocode.ru/practice/dynamic-properties под учебным аккаунтом. В Elements найдите button с id enable-after и visible-after. Второй отсутствует в DOM до истечения таймера.
+Откройте https://palmekaprocode.ru/practice/dynamic-properties под учебным аккаунтом. Сравните элементы экрана с XPath в первом файле. Создайте папки tests/dynamic-properties/pages и tests/dynamic-properties/helpers.
 
-- Создайте tests/dynamic-properties/pages и tests/dynamic-properties/helpers.
-- Проверьте, что предыдущий UI-тест проходит. В начале его спеки стоит await login(page) из tests/helpers/login.js.
-- Конфиг Playwright и вход не копируйте в новую спеку.
+## Какие файлы понадобятся
+
+Пишите файлы в указанном порядке.
+
+В разборе 4 файла.
+
+1. [tests/dynamic-properties/pages/dynamic_properties_page.js](../tests/dynamic-properties/pages/dynamic_properties_page.js) - DynamicPropertiesPage хранит локаторы тренажера "динамические свойства" и действия, которые выполняет пользователь.
+2. [tests/dynamic-properties/helpers/assertions.js](../tests/dynamic-properties/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertDelayedProperties.
+3. [tests/dynamic-properties/helpers/functions_dynamic_properties.js](../tests/dynamic-properties/helpers/functions_dynamic_properties.js) - Флоу проверки "кнопки становятся доступными без паузы". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+4. [tests/dynamic-properties/dynamic-properties.spec.js](../tests/dynamic-properties/dynamic-properties.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
 
 ## Новые термины
 
@@ -28,29 +33,47 @@ Playwright повторяет ассерт, пока условие не вып�
 - **toBeVisible**: ассерт, который ждет появления видимого элемента.
 - **timeout**: верхняя граница ожидания, а не обязательная пауза.
 
-## Первый файл: tests/dynamic-properties/pages/dynamic_properties_page.js
+## Файл 1 из 4. tests/dynamic-properties/pages/dynamic_properties_page.js
 
-Создайте страницу тренажера. Все ее локаторы начинаются с xpath=; нужные атрибуты и текст найдены в DOM этого экрана.
+DynamicPropertiesPage хранит локаторы тренажера "динамические свойства" и действия, которые выполняет пользователь.
+
+- Объявите класс DynamicPropertiesPage. В constructor сохраните page и опишите элементы: heading, enabled, visible.
+- Затем напишите методы open, waitForButton. Все действия этого экрана будут доступны через один объект.
 
 [Открыть готовый файл](../tests/dynamic-properties/pages/dynamic_properties_page.js)
 
-## Второй файл: tests/dynamic-properties/helpers/functions_dynamic_properties.js
+## Файл 2 из 4. tests/dynamic-properties/helpers/assertions.js
 
-Хелпер дает шагам имена и проверяет результат после действия страницы.
+Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertDelayedProperties.
+
+- Подключите expect из @playwright/test.
+- По порядку объявите функции assertPageOpen, assertDelayedProperties. Параметры связывают наблюдаемый результат с данными конкретного флоу.
+
+[Открыть готовый файл](../tests/dynamic-properties/helpers/assertions.js)
+
+## Файл 3 из 4. tests/dynamic-properties/helpers/functions_dynamic_properties.js
+
+Флоу проверки "кнопки становятся доступными без паузы". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+
+- Подключите зависимости готовых файлов. Объявите функцию runDynamicPropertiesCase с двумя параметрами. Первый параметр, page, приходит из фикстуры Playwright. Второй, test, нужен для вызовов test.step.
+- Запишите шаги по порядку: Шаг 1. Войти и открыть тренажер. Шаг 2. Дождаться кнопки на странице. Шаг 3. Проверить результат.
 
 [Открыть готовый файл](../tests/dynamic-properties/helpers/functions_dynamic_properties.js)
 
-## Третий файл: tests/dynamic-properties/dynamic-properties.spec.js
+## Файл 4 из 4. tests/dynamic-properties/dynamic-properties.spec.js
 
-Спека содержит один самостоятельный test и вызывает только хелпер своего тренажера.
+Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+
+- Импортируйте test и функцию каждого флоу.
+- Внутри test.describe объявите тесты: "кнопки становятся доступными без паузы". В теле каждого вызовите соответствующий флоу с await.
 
 [Открыть готовый файл](../tests/dynamic-properties/dynamic-properties.spec.js)
 
 ## Как запустить и что увидеть
 
-Сохраните три файла. В корне palmekaprocode-js-pw выполните npx playwright test tests/dynamic-properties/dynamic-properties.spec.js --project=chromium --reporter=list.
+Сначала выполните команду списка тестов. Затем запустите спеку. После успешных шагов терминал выведет названия проверок и общий результат.
 
-В начале спека вызывает login из файла tests/helpers/login.js. Хелпер сам открывает /login и входит. Последняя строка успешного запуска - 1 passed. Примерно через 2 секунды первая кнопка станет доступной, примерно через 5 секунд появится вторая; итог 1 passed.
+- Первая кнопка становится доступна для нажатия, вторая появляется на странице. Проверки ждут оба изменения.
 
 ```text
 1 passed
@@ -58,18 +81,41 @@ Playwright повторяет ассерт, пока условие не вып�
 
 ## Команды для копирования
 
-Выполняйте команды из корня palmekaprocode-js-pw. Копируйте строку целиком, без текста пояснения.
+Выполняйте команды из корня palmekaprocode-js-pw.
 
-**Запустить тест этого урока**
+**Посмотреть найденные тесты**
+
+```bash
+npx playwright test tests/dynamic-properties/dynamic-properties.spec.js --project=chromium --list
+```
+
+**Запустить спеку**
 
 ```bash
 npx playwright test tests/dynamic-properties/dynamic-properties.spec.js --project=chromium --reporter=list
 ```
 
+**Запустить последовательно в видимом браузере**
+
+```bash
+npx playwright test tests/dynamic-properties/dynamic-properties.spec.js --project=chromium --headed --workers=1 --reporter=list
+```
+
 ## Что поменять для проверки понимания
 
-Меняйте одну строку за раз. Сначала предскажите шаг и итог, затем запустите ту же команду и верните исходный код.
+Перед запуском предскажите, какой ассерт перестанет проходить.
 
-- В XPath visible замените visible-after на missing-button. Основной тест упадет на шаге 3: 1 failed.
-- Верните id. В хелпере замените toBeEnabled({ timeout: 5000 }) на toHaveText("Неверный текст", { timeout: 5000 }). Основной тест упадет на шаге 3: 1 passed и 1 failed.
-- Верните исходные ассерты: 1 passed.
+- В tests/dynamic-properties/helpers/assertions.js замените expect(screen.visible).toBeVisible({ timeout: 8000 }) на expect(screen.visible).toHaveText("Другая надпись"). Запустите спеку. Кнопка появится, но ее текст останется прежним. Итог - 1 failed.
+- Верните исходную строку. Запустите спеку еще раз. Действие и проверка снова согласованы, итог - 1 passed.
+
+## Домашнее задание
+
+Самостоятельно расширьте проверку тренажера.
+
+- Добавьте XPath для кнопки color-change.
+- После изменения цвета проверьте ее точный class через toHaveAttribute("class", "button dynamic-color").
+- Локаторы и действия поместите в страницу, ожидания - в assertions.js. Для новой независимой проверки заведите собственный флоу и test в этой же спеке. Отдельный запуск по ее названию должен дать 1 passed.
+
+## Практика
+
+Повторите действие вручную на тренажере "Динамические свойства". Сравните исходное состояние, действие и результат с шагами соответствующего флоу.

@@ -1,40 +1,51 @@
-import { test, expect } from "@playwright/test";
-// Подключаем шаги и ассерты.
+import { login } from "../../helpers/login.js";
+// Берем общий login. Передадим ему вкладку текущего теста, чтобы следующие действия выполнялись после входа.
 import { AccordionPage } from "../pages/accordion_page.js";
-// Подключаем страницу аккордеона.
-export async function runAccordionCase(page) {
-// Экспортируем один законченный флоу.
+// Импортируем AccordionPage из модуля после from. Относительный путь отсчитывается от этого файла.
+import { assertInitiallyClosed, assertExpanded, assertCollapsed } from "./assertions.js";
+// Импортируем assertInitiallyClosed, assertExpanded, assertCollapsed из модуля после from. Относительный путь отсчитывается от этого файла.
+
+export async function runAccordionCase(page, test) {
+  // Экспортируем runAccordionCase. Функция получает фикстуру из спеки и test для именованных шагов.
   const accordion = new AccordionPage(page);
-  // Создаем объект страницы для текущего теста.
-  await test.step("Шаг 1. Проверить закрытый раздел", async () => {
-  // Начинаем проверку исходного состояния.
+  // new создает объект страницы для page текущего теста. Переменная сохранит его до конца флоу.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
+    await login(page);
+    // Входим под учебным аккаунтом. await дожидается открытия кабинета в этой вкладке.
     await accordion.open();
-    // Открываем тренажер.
-    await expect(accordion.heading).toBeVisible();
-    // Проверяем заголовок страницы.
-    await expect(accordion.button).toHaveAttribute("aria-expanded", "false");
-    // Пункт про автоматизацию пока закрыт.
+    // Открываем страницу тренажера в той же вкладке, в которой выполнили вход.
+    await assertInitiallyClosed(accordion);
+    // Вызываем assertInitiallyClosed из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем первый шаг.
+  // Закрываем функцию шага и вызов test.step.
+
   await test.step("Шаг 2. Раскрыть раздел", async () => {
-  // Начинаем проверку открытого состояния.
-    await accordion.toggleAutomation();
-    // Открываем пункт про автоматизацию.
-    await expect(accordion.button).toHaveAttribute("aria-expanded", "true");
-    // Кнопка сообщает, что панель открыта.
-    await expect(accordion.panel).toContainText("Автоматизация полезна");
-    // Проверяем текст именно открытой панели.
-  });
-  // Завершаем второй шаг.
-  await test.step("Шаг 3. Закрыть раздел", async () => {
-  // Начинаем проверку обратного перехода.
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await accordion.toggleAutomation();
     // Нажимаем ту же кнопку еще раз.
-    await expect(accordion.button).toHaveAttribute("aria-expanded", "false");
-    // Кнопка снова сообщает о закрытом состоянии.
-    await expect(accordion.panel).toBeHidden();
-    // Панель исчезла со страницы.
+    await assertExpanded(accordion);
+    // Вызываем assertExpanded из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 2. Раскрыть раздел - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
   });
-  // Завершаем третий шаг.
+  // Закрываем функцию шага и вызов test.step.
+
+  await test.step("Шаг 3. Закрыть раздел", async () => {
+    // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
+    // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
+    await accordion.toggleAutomation();
+    // Нажимаем ту же кнопку еще раз.
+    await assertCollapsed(accordion);
+    // Вызываем assertCollapsed из assertions.js. Проверка получит данные именно этой вкладки.
+    console.log("Шаг 3. Закрыть раздел - выполнено");
+    // Выводим результат этого шага в терминал. При ошибке предыдущего await до этой строки выполнение не дойдет.
+  });
+  // Закрываем функцию шага и вызов test.step.
 }
-// Завершаем хелпер.
+// Здесь заканчивается функция runAccordionCase.

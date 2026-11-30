@@ -39,10 +39,10 @@ npx playwright test intro/qa-playwright/tests/playwright-commands.spec.js --conf
 
 ## Дальнейшие уроки
 
-Вход делает общий хелпер [tests/helpers/login.js](tests/helpers/login.js). По умолчанию он использует учебный аккаунт open-lesson@palmeka.ru с паролем open-lesson. Спека вызывает `login(page)` в начале. Данные аккаунта записаны в хелпере. Например:
+Вход делает общий хелпер [tests/helpers/login.js](tests/helpers/login.js). По умолчанию он использует учебный аккаунт open-lesson@palmeka.ru с паролем open-lesson. В тестах после урока про веб-таблицу функция флоу вызывает `login(page)` на шаге входа. Например:
 
 ```bash
-npx playwright test tests/text-box/text-box.spec.js --project=chromium --reporter=list
+npx playwright test tests/practice-form/practice-form.spec.js --project=chromium --reporter=list
 ```
 
 Для итогового показа получите личный токен на `https://palmekaprocode.ru/practice/book-api`, задайте его в текущем терминале и запустите четыре читающие проверки:
@@ -52,7 +52,7 @@ export TRAINING_API_TOKEN="токен_из_тренажера"
 npm run test:showcase
 ```
 
-При рабочем доступе результат - `4 passed`: четыре теста. Каждый сам вызывает `login`. Токен и результаты прогонов исключены из Git. Для другого аккаунта задайте `QA_EMAIL` и `QA_PASSWORD`. Адрес сайта можно переопределить через `BASE_URL`.
+При рабочем доступе результат - `4 passed`: четыре теста. Форма, аккордеон и SQL входят через общий хелпер. REST API использует Bearer-токен. Токен и результаты прогонов исключены из Git. Для другого аккаунта задайте `QA_EMAIL` и `QA_PASSWORD`. Адрес сайта можно переопределить через `BASE_URL`.
 
 ## Запись в БД и разбор падения
 

@@ -12,6 +12,18 @@
 
 Откройте helpers/functions_web_tables.js и helpers/functions_web_tables_search.js внутри tests/web-tables. Найдите в каждом объект record и шаг добавления записи.
 
+## Какие файлы понадобятся
+
+Все пять файлов уже созданы в уроке веб-таблицы. Откройте их в порядке от страницы до спеки и проследите, где у каждого теста появляются собственные данные.
+
+В разборе 5 файлов.
+
+1. [tests/web-tables/pages/web_tables_page.js](../tests/web-tables/pages/web_tables_page.js) - Класс страницы. Здесь находятся XPath элементов тренажера и методы для действий в браузере.
+2. [tests/web-tables/helpers/assertions.js](../tests/web-tables/helpers/assertions.js) - Именованные проверки. Здесь сопоставляем фактический результат с ожиданием для этого упражнения.
+3. [tests/web-tables/helpers/functions_web_tables.js](../tests/web-tables/helpers/functions_web_tables.js) - Флоу одного теста. Готовит данные, вызывает действия и проверки в именованных шагах.
+4. [tests/web-tables/helpers/functions_web_tables_search.js](../tests/web-tables/helpers/functions_web_tables_search.js) - Флоу одного теста. Готовит данные, вызывает действия и проверки в именованных шагах.
+5. [tests/web-tables/web-tables.spec.js](../tests/web-tables/web-tables.spec.js) - Точка запуска Playwright. В test.describe каждый независимый test вызывает свой флоу.
+
 ## Сначала разберем слова
 
 Оба теста входят в один test.describe. Первый создает Марию, второй создает Бориса. Данные таблицы хранятся в открытой странице, и каждый test получает свою вкладку.
@@ -63,7 +75,7 @@
 
 ## Команды для копирования
 
-Выполняйте команды из корня palmekaprocode-js-pw.
+Выполняйте команды из корня palmekaprocode-js-pw. Копируйте строку целиком, без текста пояснения.
 
 **Запустить оба теста**
 
@@ -98,3 +110,7 @@ npx playwright test tests/web-tables/web-tables.spec.js --project=chromium --ful
 - Напишите отдельный флоу в helpers, укажите в нем данные сотрудника и используйте общие действия страницы и ассерты.
 - Добавьте в web-tables.spec.js один test с вызовом нового флоу.
 - Сначала выберите его через --grep и получите 1 passed. Запуск всей спеки должен дать 3 passed.
+
+## Практика
+
+Откройте веб-таблицу в двух вкладках. Добавьте запись в первой и проверьте список сотрудников во второй.

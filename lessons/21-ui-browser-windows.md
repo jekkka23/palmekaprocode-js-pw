@@ -2,23 +2,28 @@
 
 [Открыть урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-browser-windows)
 
-## Зачем это нужно в автотесте
+## Цель урока
 
 Кнопка может открыть новую вкладку, и проверка старой страницы не покажет ее содержимое. Тест заранее начнет ждать popup, нажмет кнопку и проверит заголовок и текст уже в новой вкладке.
 
-- Подготовить нужное состояние
-- Выполнить действие через XPath
-- Сравнить наблюдаемый результат с ожиданием
+- Проверить, что кнопка открывает новую вкладку с текстом
 
 ## Что подготовить
 
-Продолжайте в palmekaprocode-js-pw после учебной формы. Вызов login дает доступ к тренажеру, а новая вкладка появится в том же браузерном контексте.
+Продолжайте в корне palmekaprocode-js-pw. Из предыдущих уроков нужны playwright.config.js с проектом chromium и tests/helpers/login.js для входа.
 
-Откройте https://palmekaprocode.ru/practice/browser-windows под учебным аккаунтом. Найдите button с id new-tab. После ручного клика осмотрите заголовок "Новая вкладка" в открывшемся окне.
+Откройте https://palmekaprocode.ru/practice/browser-windows под учебным аккаунтом. Сравните элементы экрана с XPath в первом файле. Создайте папки tests/browser-windows/pages и tests/browser-windows/helpers.
 
-- Создайте tests/browser-windows/pages и tests/browser-windows/helpers.
-- Проверьте, что предыдущий UI-тест проходит. В начале его спеки стоит await login(page) из tests/helpers/login.js.
-- Конфиг Playwright и вход не копируйте в новую спеку.
+## Какие файлы понадобятся
+
+Пишите файлы в указанном порядке.
+
+В разборе 4 файла.
+
+1. [tests/browser-windows/pages/browser_windows_page.js](../tests/browser-windows/pages/browser_windows_page.js) - BrowserWindowsPage хранит локаторы тренажера "новая вкладка" и действия, которые выполняет пользователь.
+2. [tests/browser-windows/helpers/assertions.js](../tests/browser-windows/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertPopupContent.
+3. [tests/browser-windows/helpers/functions_browser_windows.js](../tests/browser-windows/helpers/functions_browser_windows.js) - Флоу проверки "кнопка открывает новую вкладку с текстом". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+4. [tests/browser-windows/browser-windows.spec.js](../tests/browser-windows/browser-windows.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
 
 ## Новые термины
 
@@ -28,29 +33,47 @@
 - **waitForEvent**: ожидание события, которое надо создать до действия, вызывающего событие.
 - **Новая вкладка**: отдельный page со своим DOM; XPath из старой вкладки не найдет ее заголовок.
 
-## Первый файл: tests/browser-windows/pages/browser_windows_page.js
+## Файл 1 из 4. tests/browser-windows/pages/browser_windows_page.js
 
-Создайте страницу тренажера. Все ее локаторы начинаются с xpath=; нужные атрибуты и текст найдены в DOM этого экрана.
+BrowserWindowsPage хранит локаторы тренажера "новая вкладка" и действия, которые выполняет пользователь.
+
+- Объявите класс BrowserWindowsPage. В constructor сохраните page и опишите элементы: heading, newTab.
+- Затем напишите методы open, openNewTab. Все действия этого экрана будут доступны через один объект.
 
 [Открыть готовый файл](../tests/browser-windows/pages/browser_windows_page.js)
 
-## Второй файл: tests/browser-windows/helpers/functions_browser_windows.js
+## Файл 2 из 4. tests/browser-windows/helpers/assertions.js
 
-Хелпер дает шагам имена и проверяет результат после действия страницы.
+Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertPageOpen, assertPopupContent.
+
+- Подключите expect из @playwright/test.
+- По порядку объявите функции assertPageOpen, assertPopupContent. Параметры связывают наблюдаемый результат с данными конкретного флоу.
+
+[Открыть готовый файл](../tests/browser-windows/helpers/assertions.js)
+
+## Файл 3 из 4. tests/browser-windows/helpers/functions_browser_windows.js
+
+Флоу проверки "кнопка открывает новую вкладку с текстом". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+
+- Подключите зависимости готовых файлов. Объявите функцию runBrowserWindowsCase с двумя параметрами. Первый параметр, page, приходит из фикстуры Playwright. Второй, test, нужен для вызовов test.step.
+- Запишите шаги по порядку: Шаг 1. Войти и открыть тренажер. Шаг 2. Открыть дочернюю вкладку. Шаг 3. Проверить результат.
 
 [Открыть готовый файл](../tests/browser-windows/helpers/functions_browser_windows.js)
 
-## Третий файл: tests/browser-windows/browser-windows.spec.js
+## Файл 4 из 4. tests/browser-windows/browser-windows.spec.js
 
-Спека содержит один самостоятельный test и вызывает только хелпер своего тренажера.
+Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+
+- Импортируйте test и функцию каждого флоу.
+- Внутри test.describe объявите тесты: "кнопка открывает новую вкладку с текстом". В теле каждого вызовите соответствующий флоу с await.
 
 [Открыть готовый файл](../tests/browser-windows/browser-windows.spec.js)
 
 ## Как запустить и что увидеть
 
-Сохраните три файла. В корне palmekaprocode-js-pw выполните npx playwright test tests/browser-windows/browser-windows.spec.js --project=chromium --reporter=list.
+Сначала выполните команду списка тестов. Затем запустите спеку. После успешных шагов терминал выведет названия проверок и общий результат.
 
-В начале спека вызывает login из файла tests/helpers/login.js. Хелпер сам открывает /login и входит. Последняя строка успешного запуска - 1 passed. В новой вкладке будут заголовок "Новая вкладка" и текст про отдельную страницу.
+- В новой вкладке видны заголовок "Новая вкладка" и пояснение об отдельной странице.
 
 ```text
 1 passed
@@ -58,18 +81,41 @@
 
 ## Команды для копирования
 
-Выполняйте команды из корня palmekaprocode-js-pw. Копируйте строку целиком, без текста пояснения.
+Выполняйте команды из корня palmekaprocode-js-pw.
 
-**Запустить тест этого урока**
+**Посмотреть найденные тесты**
+
+```bash
+npx playwright test tests/browser-windows/browser-windows.spec.js --project=chromium --list
+```
+
+**Запустить спеку**
 
 ```bash
 npx playwright test tests/browser-windows/browser-windows.spec.js --project=chromium --reporter=list
 ```
 
+**Запустить последовательно в видимом браузере**
+
+```bash
+npx playwright test tests/browser-windows/browser-windows.spec.js --project=chromium --headed --workers=1 --reporter=list
+```
+
 ## Что поменять для проверки понимания
 
-Меняйте одну строку за раз. Сначала предскажите шаг и итог, затем запустите ту же команду и верните исходный код.
+Перед запуском предскажите, какой ассерт перестанет проходить.
 
-- В XPath newTab замените new-tab на missing-tab. Основной тест упадет на шаге 2: 1 passed и 1 failed.
-- Верните id. В проверке заголовка замените "Новая вкладка" на "Другая вкладка". Шаг 3 упадет: 1 passed и 1 failed.
-- Верните заголовок: 1 passed.
+- В tests/browser-windows/helpers/assertions.js замените expect(screen.popupHeading).toBeVisible() на expect(screen.popupHeading).toHaveText("Другая вкладка"). Запустите спеку. Дочерняя вкладка откроется с исходным заголовком. Итог - 1 failed.
+- Верните исходную строку. Запустите спеку еще раз. Действие и проверка снова согласованы, итог - 1 passed.
+
+## Домашнее задание
+
+Самостоятельно расширьте проверку тренажера.
+
+- Добавьте отдельную проверку кнопки new-window-message через XPath.
+- Дождитесь popup и проверьте в нем заголовок "Учебное сообщение".
+- Локаторы и действия поместите в страницу, ожидания - в assertions.js. Для новой независимой проверки заведите собственный флоу и test в этой же спеке. Отдельный запуск по ее названию должен дать 1 passed.
+
+## Практика
+
+Повторите действие вручную на тренажере "Окна браузера". Сравните исходное состояние, действие и результат с шагами соответствующего флоу.

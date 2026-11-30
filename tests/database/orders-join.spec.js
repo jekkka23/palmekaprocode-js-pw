@@ -1,28 +1,16 @@
-import { test, expect } from "@playwright/test";
-// test объявляет проверку. expect сравнивает факт с ожиданием.
-import { login } from "../helpers/login.js";
-// login — общий вход. Почта и пароль лежат в tests/helpers/login.js.
-test("JOIN связывает заказ с покупателем", async ({ page }) => {
-// page — вкладка браузера. Сначала войдем, потом отправим SQL из этой же вкладки.
-  await login(page);
-  // Хелпер открывает /login и входит. Cookie входа остается у этой вкладки.
-  const sql = "SELECT orders.id, customers.name FROM orders JOIN customers ON customers.id = orders.customer_id ORDER BY orders.id";
-  // Соединяем заказ с покупателем по внешнему ключу и сортируем по номеру заказа.
-  const response = await page.request.post("/api/practice/sql", {
-  // page.request отправляет запрос с cookie вкладки, в которую только что вошли.
-    data: { action: "execute", taskId: "joins-order-customer", sql },
-    // execute вернет строки и добавит оценку задания на исходных данных.
+import { test } from "@playwright/test";
+// Именованный импорт test из @playwright/test позволяет зарегистрировать группу и ее независимые проверки.
+import { checkOrders } from "./helpers/functions_orders_join.js";
+// Импортируем checkOrders из модуля после from. Относительный путь отсчитывается от этого файла.
+
+test.describe("Учебная база данных", () => {
+  // describe объединяет проверки одной темы. Функция после названия регистрирует тесты этой группы.
+  test("JOIN связывает заказ с покупателем", async ({ page }) => {
+    // Первый аргумент - название теста. Из фикстур в фигурных скобках берем page, отдельную вкладку этого теста.
+    // Запись в круглых скобках разбирает объект фикстур. async позволяет остановиться на await, пока флоу не закончит работу.
+    await checkOrders(page, test);
+    // Передаем текущую фикстуру и test в полный флоу. await вернет управление спеке после всех его шагов.
   });
-  // Ждем HTTP-респонс учебного сервера.
-  expect(response.status()).toBe(200);
-  // Сначала убеждаемся, что сервер принял запрос.
-  const result = await response.json();
-  // Читаем столбцы, строки и оценку задания.
-  expect(result.columns).toEqual(["id", "name"]);
-  // Проверяем названия обоих столбцов в нужном порядке.
-  expect(result.rows.length).toBeGreaterThan(0);
-  // На исходном наборе есть заказы, связанные с покупателями.
-  expect(result.evaluation.passed).toBe(true);
-  // Полный результат запроса должен совпасть с эталоном задания.
+  // Закрываем функцию одного теста и вызов test().
 });
-// Завершаем проверку связи таблиц.
+// Завершаем группу test.describe.

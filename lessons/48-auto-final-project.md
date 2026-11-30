@@ -2,17 +2,40 @@
 
 [Открыть урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/auto-final-project)
 
-## Зачем это нужно в автотесте
+## Цель урока
 
-Завершим курс одним запускаемым набором. Он покажет четыре независимые проверки: поле формы, виджет, чтение REST API и чтение учебной БД.
+Соберите в одном запуске анкету ученика, аккордеон, REST API и чтение SQL. Каждый тест имеет свою точку запуска и объясняет сбой именем шага.
 
-## Что уже надо знать и подготовить
+## Что подготовить
 
-Проверьте эти условия до запуска примера.
+Понадобятся рабочие примеры из уроков анкеты, аккордеона, REST и SELECT. Проверьте вход под учебным аккаунтом и возьмите его личный Bearer-токен в тренажере /practice/book-api.
 
-- Используйте palmekaprocode-js-pw после всех предыдущих уроков. Файлы страницы и хелпера формы, виджета и tests/helpers/login.js уже созданы; новые дубликаты не нужны.
-- Для API задайте TRAINING_API_TOKEN от того же учебного аккаунта. Читающие SQL-тесты используют cookie из setup. Проверку INSERT с отдельным аккаунтом в этот общий запуск не включаем.
-- Убедитесь, что .gitignore исключает playwright/.auth/ и токены. Итоговая карта ниже показывает существующие пути в готовой учебной репе.
+## Какие файлы понадобятся
+
+Все файлы уже созданы в предыдущих уроках или поставляются в репе. Пройдите по списку и проверьте зависимости четырех спек перед совместным запуском.
+
+В разборе 20 файлов.
+
+1. [package.json](../package.json) - Команда test:showcase запускает все четыре спеки итогового набора.
+2. [playwright.config.js](../playwright.config.js) - Задает baseURL, проект chromium и сохранение trace при ошибке.
+3. [tests/helpers/login.js](../tests/helpers/login.js) - Общий вход под учебным аккаунтом. Его вызывают UI- и SQL-флоу.
+4. [tests/practice-form/pages/practice_form_page.js](../tests/practice-form/pages/practice_form_page.js) - PracticeFormPage хранит локаторы тренажера "анкета ученика" и действия, которые выполняет пользователь.
+5. [tests/practice-form/helpers/assertions.js](../tests/practice-form/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertFormOpen, assertSubmission.
+6. [tests/practice-form/helpers/functions_practice_form.js](../tests/practice-form/helpers/functions_practice_form.js) - Флоу проверки "форма показывает отправленные данные ученика". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+7. [tests/practice-form/practice-form.spec.js](../tests/practice-form/practice-form.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+8. [tests/accordion/pages/accordion_page.js](../tests/accordion/pages/accordion_page.js) - AccordionPage хранит локаторы тренажера "аккордеон" и действия, которые выполняет пользователь.
+9. [tests/accordion/helpers/assertions.js](../tests/accordion/helpers/assertions.js) - Ассерты тренажера. После действий флоу вызывает здесь проверки экрана и результата: assertInitiallyClosed, assertExpanded, assertCollapsed.
+10. [tests/accordion/helpers/functions_accordion.js](../tests/accordion/helpers/functions_accordion.js) - Флоу проверки "аккордеон открывает и закрывает раздел". Он входит под учебным аккаунтом, открывает свою вкладку тренажера и выполняет шаги этого теста.
+11. [tests/accordion/accordion.spec.js](../tests/accordion/accordion.spec.js) - Одна спека для тренажера. В группе 1 тест с одним вызовом флоу.
+12. [tests/api/client/customers.js](../tests/api/client/customers.js) - HTTP-клиент. Отправляет GET с фильтром и заголовком Bearer, возвращает респонс для проверки.
+13. [tests/api/helpers/assertions.js](../tests/api/helpers/assertions.js) - Проверяет наличие токена, статус 200 и поле active каждого элемента непустого списка.
+14. [tests/api/helpers/functions_customers.js](../tests/api/helpers/functions_customers.js) - Задает фильтр active, читает личный токен из окружения и проверяет список клиентов.
+15. [tests/api/customers.spec.js](../tests/api/customers.spec.js) - Регистрирует одну проверку API с фикстурой request. Вкладка браузера ей не требуется.
+16. [tests/database/client/sql.js](../tests/database/client/sql.js) - SQL-клиент. Отправляет текст запроса и идентификатор упражнения в сессии текущей вкладки.
+17. [tests/database/helpers/assertions.js](../tests/database/helpers/assertions.js) - Общие проверки SQL. Сверяем статус, столбцы, непустой массив и оценку задания. Для списка покупателей отдельно проверяем целые id.
+18. [tests/database/helpers/functions_customers_sql.js](../tests/database/helpers/functions_customers_sql.js) - Хранит SQL для выборки покупателей, входит в аккаунт и передает результат в ассерты.
+19. [tests/database/customers-sql.spec.js](../tests/database/customers-sql.spec.js) - Один test вызывает флоу выборки покупателей.
+20. [examples/github/playwright.yml](../examples/github/playwright.yml) - Образец GitHub Actions. Устанавливает зависимости и запускает те же четыре спеки на чистой машине.
 
 ## Сначала разберем слова
 
@@ -23,58 +46,18 @@
 - **Регресс**: повторяет важные проверки после изменений.
 - **Доказательный результат**: содержит конкретные ассерты и понятные шаги, а не только зеленый статус.
 
-## Как это работает
+## Соберите набор в порядке зависимостей
 
-Не гонитесь за числом тестов. Достаточно трех или четырех независимых проверок с ясными ожиданиями: форма, виджет или таблица, GET учебного API и SELECT/JOIN учебной БД. Каждая проверка должна проходить отдельно и объяснять свое падение.
+Сначала проверьте общий вход и конфиг. Для UI откройте страницу, затем assertions.js, флоу и спеку. Для REST и SQL начните с клиента, затем проверьте ассерты и флоу. Наконец сопоставьте четыре пути спек в package.json и YAML.
 
-- Собрать структуру spec/pages/helpers
-- Добавить UI-тест формы и тест виджета
-- Добавить API-тест с Bearer
-- Добавить SQL-тест с cookie
-- Открыть Pull Request и проверить запуск
+- tests/practice-form/practice-form.spec.js
+- tests/accordion/accordion.spec.js
+- tests/api/customers.spec.js
+- tests/database/customers-sql.spec.js
 
-## Карта итогового проекта
+## Как запустить и что увидеть
 
-Это карта уже созданных файлов, а не код для терминала. Пути совпадают с уроками формы, виджета, API и БД; ничего не надо переименовывать перед итоговым запуском.
-
-```text
-playwright.config.js
-tests/helpers/login.js
-tests/text-box/text-box.spec.js
-tests/text-box/pages/text_box_page.js
-tests/text-box/helpers/functions_text_box.js
-tests/accordion/accordion.spec.js
-tests/accordion/pages/accordion_page.js
-tests/accordion/helpers/functions_accordion.js
-tests/api/customers.spec.js
-tests/database/customers-sql.spec.js
-examples/github/playwright.yml
-```
-
-**Обратите внимание.** Не добавляйте в GitHub .auth/student.json, пароли и токены. Перед отправкой запустите каждый тест отдельно и затем весь набор.
-
-## Разбираем пример по строкам
-
-Прочитайте каждую строку в том же порядке, что и в примере.
-
-- playwright.config.js задает baseURL, trace и зависимость основных тестов от setup.
-- tests/helpers/login.js один раз входит под учебным аккаунтом и сохраняет cookie; tests/helpers/login.js существует только локально.
-- Три файла tests/text-box/ делят флоу формы на спеку, действия страницы и шаги хелпера.
-- Три файла tests/accordion/ так же делят проверку виджета. В каждом тесте своя новая вкладка.
-- tests/api/customers.spec.js проверяет REST API через Bearer-токен; tests/database/customers-sql.spec.js читает SQL через cookie.
-- examples/github/playwright.yml хранит готовый YAML. Для запуска Actions скопируйте его в .github/workflows/playwright.yml своей репы. Файл tests/database/customer-insert.spec.js остается отдельной демонстрацией и не запускается в общем наборе.
-
-## Как запустить
-
-Выполняйте шаги по порядку.
-
-- В корне palmekaprocode-js-pw задайте TRAINING_API_TOKEN из своего тренажера. Для локального запуска оставьте учебные QA_EMAIL и QA_PASSWORD по умолчанию или задайте свои переменные.
-- Выполните npx playwright test tests/text-box/text-box.spec.js tests/accordion/accordion.spec.js tests/api/customers.spec.js tests/database/customers-sql.spec.js --project=chromium --reporter=list.
-- Проверьте, что в команду не включен tests/database/customer-insert.spec.js. Он требует отдельного аккаунта и отдельного запуска.
-
-## Какой результат ожидать
-
-Setup сохранит вход, после него четыре независимых теста должны пройти: итог 5 passed. У формы и виджета отдельные вкладки; API читает клиентов через токен; БД читает покупателей через cookie. При падении смотрите первый красный шаг и trace из урока диагностики.
+Введите токен из тренажера. Запустите набор полной командой или командой npm run test:showcase. Вход для UI и БД выполняет соответствующий флоу, REST передает Bearer-токен. Пример INSERT очищает личную базу и запускается отдельно от итогового набора.
 
 ```text
 4 passed
@@ -92,10 +75,10 @@ Setup сохранит вход, после него четыре независ
 read -rs TRAINING_API_TOKEN && export TRAINING_API_TOKEN
 ```
 
-**Запустить четыре теста и setup**
+**Запустить четыре проверки**
 
 ```bash
-npx playwright test tests/text-box/text-box.spec.js tests/accordion/accordion.spec.js tests/api/customers.spec.js tests/database/customers-sql.spec.js --project=chromium --reporter=list
+npx playwright test tests/practice-form/practice-form.spec.js tests/accordion/accordion.spec.js tests/api/customers.spec.js tests/database/customers-sql.spec.js --project=chromium --reporter=list
 ```
 
 **Та же проверка короткой командой репы**
@@ -106,8 +89,21 @@ npm run test:showcase
 
 ## Что поменять для проверки понимания
 
-Меняйте по одному пункту, сначала предскажите итог, потом запустите пример и верните исходную строку.
+Сравните фильтр названия с выбором файлов.
 
-- Запустите только tests/text-box/text-box.spec.js. Ожидайте 1 passed.
-- Запустите только tests/api/customers.spec.js с действующим токеном. Ожидайте 1 passed; удаление токена приведет к 1 passed и 1 failed с понятным сообщением.
-- Верните токен и запустите общий набор. Ожидайте 4 passed: четыре спеки, каждая сама вызывает login, кроме API-теста с токеном.
+- Запустите только спеку учебной формы. Ожидайте один тест и 1 passed.
+- Верните в команду аккордеон, REST и SELECT. Ожидайте четыре независимых результата, 4 passed. Если один упал, откройте первый красный шаг его флоу.
+
+## Домашнее задание
+
+Сдайте репозиторий и короткое объяснение решений.
+
+- Покажите четыре независимые проверки
+- Объясните один пример test.step
+- Покажите, где лежат локаторы
+- Разберите одно реальное падение по trace
+- Приложите ссылку на Pull Request и результат GitHub Actions
+
+## Практика
+
+Итоговые проверки выполняются именно на этих четырех разделах тренировочного поля.
