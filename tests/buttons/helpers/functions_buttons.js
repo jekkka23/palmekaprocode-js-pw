@@ -5,15 +5,18 @@ import { ButtonsPage } from "../pages/buttons_page.js";
 import { assertPageOpen, assertClickMessage } from "./assertions.js";
 // Импортируем assertPageOpen, assertClickMessage из модуля после from. Относительный путь отсчитывается от этого файла.
 
+
 const expectedMessage = "Выполнен обычный клик";
 // Эту фразу должен показать тренажер после выбранного вида клика.
+
 
 export async function runSingleClick(page, test) {
   // Экспортируем runSingleClick. Функция получает фикстуру из спеки и test для именованных шагов.
   const screen = new ButtonsPage(page);
   // new создает объект страницы для page текущего теста. Переменная сохранит его до конца флоу.
 
-  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+
+    await test.step("Шаг 1. Войти и открыть тренажер", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await login(page);
@@ -27,7 +30,7 @@ export async function runSingleClick(page, test) {
   });
   // Закрываем функцию шага и вызов test.step.
 
-  await test.step("Шаг 2. Выполнить обычный клик", async () => {
+    await test.step("Шаг 2. Выполнить обычный клик", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await screen.clickSingle();
@@ -37,7 +40,8 @@ export async function runSingleClick(page, test) {
   });
   // Закрываем функцию шага и вызов test.step.
 
-  await test.step("Шаг 3. Сверить сообщение", async () => {
+
+    await test.step("Шаг 3. Сверить сообщение", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await assertClickMessage(screen, expectedMessage);
@@ -48,3 +52,4 @@ export async function runSingleClick(page, test) {
   // Закрываем функцию шага и вызов test.step.
 }
 // Здесь заканчивается функция runSingleClick.
+
