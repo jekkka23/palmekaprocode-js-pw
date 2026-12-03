@@ -1,3 +1,12 @@
+
+
+
+//href адрес перехода в HTML-ссылке a.
+
+//toHaveURL ассерт Playwright для адреса текущей вкладки.
+
+//Навигация переход на другую страницу после клика по ссылке.
+
 import { login } from "../../helpers/login.js";
 // Берем общий login. Передадим ему вкладку текущего теста, чтобы следующие действия выполнялись после входа.
 import { LinksPage } from "../pages/links_page.js";
@@ -5,12 +14,13 @@ import { LinksPage } from "../pages/links_page.js";
 import { assertPageOpen, assertPracticeDestination } from "./assertions.js";
 // Импортируем assertPageOpen, assertPracticeDestination из модуля после from. Относительный путь отсчитывается от этого файла.
 
+
 export async function runLinksCase(page, test) {
   // Экспортируем runLinksCase. Функция получает фикстуру из спеки и test для именованных шагов.
   const screen = new LinksPage(page);
   // new создает объект страницы для page текущего теста. Переменная сохранит его до конца флоу.
 
-  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    await test.step("Шаг 1. Войти и открыть тренажер", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await login(page);
@@ -24,7 +34,7 @@ export async function runLinksCase(page, test) {
   });
   // Закрываем функцию шага и вызов test.step.
 
-  await test.step("Шаг 2. Перейти по ссылке на поле", async () => {
+    await test.step("Шаг 2. Перейти по ссылке на поле", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await screen.followPracticeLink();
@@ -34,7 +44,7 @@ export async function runLinksCase(page, test) {
   });
   // Закрываем функцию шага и вызов test.step.
 
-  await test.step("Шаг 3. Проверить результат", async () => {
+    await test.step("Шаг 3. Проверить результат", async () => {
     // Первый аргумент задает имя шага в отчете. Асинхронная функция после него выполняет действия, а await ждет завершения.
     // async () => передает тело шага в Playwright. При ошибке это название останется в отчете и trace.
     await assertPracticeDestination(screen);
@@ -45,3 +55,4 @@ export async function runLinksCase(page, test) {
   // Закрываем функцию шага и вызов test.step.
 }
 // Здесь заканчивается функция runLinksCase.
+

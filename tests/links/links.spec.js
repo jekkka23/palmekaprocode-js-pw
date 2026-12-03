@@ -1,3 +1,5 @@
+
+
 import { test } from "@playwright/test";
 // Именованный импорт test из @playwright/test позволяет зарегистрировать группу и ее независимые проверки.
 import { runLinksCase } from "./helpers/functions_links.js";
@@ -14,3 +16,4 @@ test.describe("Элементы: ссылки", () => {
   // Закрываем функцию одного теста и вызов test().
 });
 // Завершаем группу test.describe.
+

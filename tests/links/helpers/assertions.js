@@ -1,3 +1,5 @@
+
+
 import { expect } from "@playwright/test";
 // Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
 
@@ -8,6 +10,7 @@ export async function assertPageOpen(screen) {
 }
 // Здесь заканчивается функция assertPageOpen.
 
+
 export async function assertPracticeDestination(screen) {
   // Объявляем assertPracticeDestination. async позволяет дождаться действий и вернуть результат вызывающей функции.
   await expect(screen.page).toHaveURL(/\/practice$/);
@@ -15,4 +18,4 @@ export async function assertPracticeDestination(screen) {
   await expect(screen.fieldHeading).toBeVisible();
   // Проверяем заголовок страницы назначения. await ждет выполнения условия для локатора до таймаута.
 }
-// Здесь заканчивается функция assertPracticeDestination.
+
