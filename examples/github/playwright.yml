@@ -1,36 +1,36 @@
 name: playwright-tests
-# Так запуск будет называться на вкладке Actions.
+# Это имя запуска в разделе Actions. Под ним можно найти лог Playwright.
 "on": [push, pull_request]
-# Проверяем отправленную ветку и собственный Pull Request.
+# GitHub запустит workflow после push и при событиях pull_request.
 jobs:
-# Ниже описана одна группа действий.
+# Здесь перечислены джобы, которые GitHub может запустить.
   tests:
-  # Даем группе короткое имя tests.
+  # В джобе tests идут установка зависимостей и запуск учебных спек.
     runs-on: ubuntu-latest
-    # GitHub выдаст чистую машину с Ubuntu.
+    # GitHub создаст для этой джобы отдельную машину с Ubuntu.
     steps:
-    # Следующие команды выполнятся по порядку.
+    # Шаги идут сверху вниз. Следующий использует файлы и программы, подготовленные предыдущими.
       - uses: actions/checkout@v6
-      # Забираем файлы текущей ветки.
+      # Checkout копирует файлы коммита или Pull Request на машину джобы.
       - uses: actions/setup-node@v6
-      # Подготавливаем Node.js.
+      # Setup Node готовит node и npm, которые понадобятся следующим командам.
         with:
-        # Передаем версию в setup-node.
+        # В with передаем параметр действию setup-node.
           node-version: 22
-          # Используем Node.js 22 для учебного проекта.
+          # Node.js 22 используется в npm ci и в запуске Playwright ниже.
       - run: npm ci
-      # Устанавливаем зависимости точно по package-lock.json.
+      # npm ci читает package-lock.json и устанавливает зафиксированные версии пакетов.
       - run: npx playwright install --with-deps chromium
-      # Устанавливаем Chromium и системные библиотеки.
+      # Устанавливаем Chromium и системные зависимости до запуска UI-тестов.
       - run: npx playwright test tests/practice-form/practice-form.spec.js tests/accordion/accordion.spec.js tests/api/customers.spec.js tests/database/customers-sql.spec.js --project=chromium
-      # Запускаем форму, аккордеон, REST API и SELECT. Каждая спека передает управление своему флоу.
+      # Запускаем две UI-спеки, API-спеку и SELECT. В логе каждый тест получит отдельный результат.
         env:
-        # Передаем адрес и доступы только этой команде.
+        # Через env передаем значения в эту команду Playwright.
           BASE_URL: ${{ vars.BASE_URL }}
-          # Берем адрес сайта из переменной репозитория.
+          # Конфиг берет адрес стенда из переменной GitHub BASE_URL.
           QA_EMAIL: ${{ secrets.QA_EMAIL }}
-          # Берем почту учебного аккаунта из секрета.
+          # Хелпер login читает QA_EMAIL. Значение хранится в секретах репы.
           QA_PASSWORD: ${{ secrets.QA_PASSWORD }}
-          # Берем пароль из секрета.
+          # QA_PASSWORD нужен тому же хелперу при входе в учебный аккаунт.
           TRAINING_API_TOKEN: ${{ secrets.TRAINING_API_TOKEN }}
-          # Берем личный API-токен из секрета.
+          # API-флоу читает TRAINING_API_TOKEN и передает его клиенту для Bearer-авторизации.

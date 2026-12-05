@@ -1,20 +1,22 @@
 import { expect } from "@playwright/test";
-// Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
+// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
 
 export async function assertPageOpen(screen) {
-  // Объявляем assertPageOpen. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // После open() флоу передает screen с локаторами из resizable_page.js.
   await expect(screen.heading).toBeVisible();
-  // Проверяем заголовок страницы. await ждет выполнения условия для локатора до таймаута.
+  // Ждем видимый h1 через screen.heading из resizable_page.js.
+  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
 }
-// Здесь заканчивается функция assertPageOpen.
+// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertSizeIncreased(screen) {
-  // Объявляем assertSizeIncreased. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // Вызывается из functions_resizable.js.
+  // Функция сравнивает замеры after и before по ширине и высоте.
   expect(screen.after).not.toBeNull();
-  // Проверяем, что блок остался на странице.
+  // after получен в конце resizeBox(). Сначала проверяем, что повторный boundingBox вернул границы блока.
   expect(screen.after.width).toBeGreaterThan(screen.before.width);
-  // Сравниваем ширину до и после.
+  // Сравниваем ширину после движения с исходной шириной before.
   expect(screen.after.height).toBeGreaterThan(screen.before.height);
-  // Сравниваем высоту до и после.
+  // Отдельно сравниваем высоту, чтобы подтвердить увеличение блока по второй оси.
 }
-// Здесь заканчивается функция assertSizeIncreased.
+// При ошибке флоу укажет "Шаг 3. Проверить результат".

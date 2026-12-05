@@ -41,6 +41,48 @@
 
 [Открыть готовый файл](../tests/text-box/pages/text_box_page.js)
 
+```js
+export class TextBoxPage {
+  // Этот класс используют флоу из functions_failure_demo.js.
+  // Каждый флоу создает объект страницы для своей вкладки.
+  constructor(page) {
+    // Вызов new во флоу передает сюда вкладку page, которую Playwright создал для теста.
+    this.page = page;
+    // Сохраняем вкладку в объекте. На ней open() выполнит переход, а локаторы будут искать элементы.
+    this.heading = page.locator("xpath=//h1[text()='Текстовые поля']");
+    // XPath выбирает h1 с точным текстом. Локатор хранит правило поиска.
+    // Ассерт первого шага применит его после перехода в тренажер.
+    this.name = page.locator("xpath=//input[@id='full-name']");
+    // Поле имени получает аргумент name из functions_failure_demo.js.
+    this.email = page.locator("xpath=//input[@id='user-email']");
+    // Поле почты получает email из того же флоу.
+    this.submitButton = page.locator("xpath=//button[@id='submit-text-box']");
+    // Кнопка отправляет введенные значения и обновляет блок результата.
+    this.result = page.locator("xpath=//div[@id='text-box-output']");
+    // Блок результата читает assertDisplayedName() из diagnostics/helpers/assertions.js.
+  }
+  // Объект страницы готов. Ниже находятся методы, которые вызывает флоу.
+  async open() {
+    // Флоу вызывает open() после login(page), чтобы продолжить в той же авторизованной вкладке.
+    await this.page.goto("/practice/text-box");
+    // goto открывает указанный путь относительно baseURL из playwright.config.js.
+    // После перехода первый шаг флоу сверит заголовок.
+  }
+  // Возвращаем управление строке с вызовом в файле флоу.
+  async submit(name, email) {
+    // В functions_failure_demo.js этот метод отправляет полученные из флоу имя и почту.
+    await this.name.fill(name);
+    // Имя передает functions_failure_demo.js. В этом флоу вводится "Иван Петров".
+    await this.email.fill(email);
+    // Заполняем поле почтой из того же вызова submit().
+    await this.submitButton.click();
+    // Отправляем форму. В диагностическом ассерте отдельно сверим имя из результата.
+  }
+  // Возвращаем управление строке с вызовом в файле флоу.
+}
+// Закрываем класс. Флоу получает доступ к локаторам и методам через объект страницы.
+```
+
 ## Файл 2 из 4. tests/diagnostics/helpers/assertions.js
 
 Проверяет заголовок и ожидаемое имя в видимом результате.

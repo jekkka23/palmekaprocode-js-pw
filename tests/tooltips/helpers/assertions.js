@@ -1,19 +1,21 @@
 import { expect } from "@playwright/test";
-// Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
+// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
 
 export async function assertPageOpen(screen) {
-  // Объявляем assertPageOpen. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // После open() флоу передает screen с локаторами из tooltips_page.js.
   await expect(screen.heading).toBeVisible();
-  // Проверяем заголовок страницы. await ждет выполнения условия для локатора до таймаута.
+  // Ждем видимый h1 через screen.heading из tooltips_page.js.
+  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
 }
-// Здесь заканчивается функция assertPageOpen.
+// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertTooltipVisible(screen) {
-  // Объявляем assertTooltipVisible. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // Вызывается из functions_tooltips.js.
+  // Функция сверяет данные подсказки и отображение CSS-псевдоэлемента после наведения.
   await expect(screen.wrapper).toHaveAttribute("data-tip", "Подсказка у кнопки");
-  // Сверяем текст, который CSS использует для подсказки. await ждет выполнения условия для локатора до таймаута.
-  // Первый аргумент - имя HTML-атрибута, второй - ожидаемое строковое значение.
+  // У wrapper читаем data-tip. Этот атрибут задает текст, который CSS выводит в подсказке.
   await expect.poll(() => screen.wrapper.evaluate((node) => getComputedStyle(node, "::after").visibility)).toBe("visible");
-  // Дожидаемся видимости псевдоэлемента после наведения.
+  // evaluate читает вычисленный стиль ::after в браузере. expect.poll повторяет чтение до visibility со
+  // значением visible.
 }
-// Здесь заканчивается функция assertTooltipVisible.
+// При ошибке флоу укажет "Шаг 3. Проверить результат".

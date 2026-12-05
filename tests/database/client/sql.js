@@ -1,10 +1,10 @@
 export async function executeSql(page, taskId, sql) {
-  // page.request использует cookie вкладки, в которой уже выполнен login.
+  // Этот клиент принимает вкладку из флоу, id упражнения taskId и строку SQL.
   return await page.request.post("/api/practice/sql", {
-    // Отправляем SQL в тренажер текущего аккаунта через POST.
+    // page.request отправляет POST с куки той же вкладки. Сервер выполняет SQL от имени вошедшего ученика.
     data: { action: "execute", taskId, sql },
-    // execute запускает запрос, taskId указывает проверяемое задание, sql содержит его текст.
+    // В data передаем действие execute, id задания и текст запроса. id определяет, с чем сверить результат.
   });
-  // Завершаем объект параметров и HTTP-вызов.
+  // Ответ POST возвращается вызывающему флоу. Его тело и статус проверяют в helpers/assertions.js.
 }
-// Здесь заканчивается функция executeSql.
+// Закрываем общий клиент SELECT, JOIN и INSERT. Каждый флоу передает свой SQL.

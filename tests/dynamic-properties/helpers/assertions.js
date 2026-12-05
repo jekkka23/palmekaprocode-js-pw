@@ -1,18 +1,20 @@
 import { expect } from "@playwright/test";
-// Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
+// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
 
 export async function assertPageOpen(screen) {
-  // Объявляем assertPageOpen. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // После open() флоу передает screen с локаторами из dynamic_properties_page.js.
   await expect(screen.heading).toBeVisible();
-  // Проверяем заголовок страницы. await ждет выполнения условия для локатора до таймаута.
+  // Ждем видимый h1 через screen.heading из dynamic_properties_page.js.
+  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
 }
-// Здесь заканчивается функция assertPageOpen.
+// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertDelayedProperties(screen) {
-  // Объявляем assertDelayedProperties. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // Вызывается из functions_dynamic_properties.js.
+  // Функция ждет доступности enable-after и видимости отдельной visible-after.
   await expect(screen.enabled).toBeEnabled({ timeout: 5000 });
-  // Ждем, пока кнопка станет доступной после таймера. await ждет выполнения условия для локатора до таймаута.
+  // Ждем доступности кнопки enable-after до 5 секунд. Шаг до этого подтвердил только ее видимость.
   await expect(screen.visible).toBeVisible({ timeout: 8000 });
-  // Ждем появления второй кнопки с запасом времени. await ждет выполнения условия для локатора до таймаута.
+  // У кнопки visible-after другая задача - появиться на экране. Для этого ожидания задано до 8 секунд.
 }
-// Здесь заканчивается функция assertDelayedProperties.
+// При ошибке флоу укажет "Шаг 3. Проверить результат".

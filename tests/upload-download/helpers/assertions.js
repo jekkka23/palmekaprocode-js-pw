@@ -1,24 +1,28 @@
 import { expect } from "@playwright/test";
-// Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
+// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
 
 export async function assertPageOpen(screen) {
-  // Объявляем assertPageOpen. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // После open() флоу передает screen с локаторами из upload_download_page.js.
   await expect(screen.heading).toBeVisible();
-  // Проверяем заголовок страницы. await ждет выполнения условия для локатора до таймаута.
+  // Ждем видимый h1 через screen.heading из upload_download_page.js.
+  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
 }
-// Здесь заканчивается функция assertPageOpen.
+// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertUploadedFile(screen, file) {
-  // Объявляем assertUploadedFile. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // Вызывается из functions_upload_download.js.
+  // Функция сверяет подпись под полем с file.name из того же объекта, который передали в uploadFile().
   await expect(screen.uploadedName).toContainText(file.name);
-  // Сравниваем результат с ожидаемым значением, указанным в проверке. await ждет выполнения условия для локатора до таймаута.
-  // toContainText ищет фрагмент внутри текста выбранного элемента. Остальной текст блока может содержать другие результаты.
+  // Локатор uploadedName читает текст, который тренажер показал после выбора файла. Сверяем его с file.name из
+  // флоу.
 }
-// Здесь заканчивается функция assertUploadedFile.
+// При ошибке флоу укажет "Шаг 3. Сверить имя".
 
 export async function assertDownloadName(download, expectedName) {
-  // Объявляем assertDownloadName. async позволяет дождаться действий и вернуть результат вызывающей функции.
+  // Вызывается из functions_download.js.
+  // Функция сравнивает имя из события download с expectedName, заданным во флоу.
   expect(download.suggestedFilename()).toBe(expectedName);
-  // Сравниваем результат с ожидаемым значением, указанным в проверке.
+  // suggestedFilename() читает имя, которое сообщил браузер для скачивания. toBe сравнивает его со строкой
+  // expectedName.
 }
-// Здесь заканчивается функция assertDownloadName.
+// При ошибке флоу укажет "Шаг 2. Скачать и проверить имя".
