@@ -1,35 +1,36 @@
 import { expect } from "@playwright/test";
-// Именованный импорт expect нужен для сравнения фактического результата с ожидаемым.
+// import с фигурными скобками берет именованный экспорт. expect нужен для ассертов Playwright.
 
 export async function assertPageOpen(screen) {
-  // Объявляем assertPageOpen. async позволяет дождаться действий и вернуть результат вызывающей функции.
+// export делает функцию доступной флоу. screen - объект страницы с ее локаторами.
   await expect(screen.heading).toBeVisible();
-  // Проверяем заголовок страницы. await ждет выполнения условия для локатора до таймаута.
+  // toBeVisible ждет видимости заголовка до таймаута.
+  // await приостанавливает функцию до результата проверки. При ошибке шаг падает.
 }
-// Здесь заканчивается функция assertPageOpen.
+// Закрываем функцию проверки открытого экрана.
 
 export async function assertImageLoaded(screen) {
-  // Объявляем assertImageLoaded. async позволяет дождаться действий и вернуть результат вызывающей функции.
+// async-функция возвращает Promise. Во флоу ее можно вызвать с await.
   await expect(screen.validImage).toHaveJSProperty("complete", true);
-  // Дожидаемся завершения загрузки рабочего файла. await ждет выполнения условия для локатора до таймаута.
+  // toHaveJSProperty читает свойство DOM. complete равно true, когда попытка загрузки закончилась.
   await expect.poll(() => screen.validImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
-  // Сравниваем результат с ожидаемым значением, указанным в проверке.
+  // evaluate читает naturalWidth в браузере. Это естественная ширина изображения.
+  // expect.poll повторяет чтение до тех пор, пока ширина не станет больше 0 или не истечет таймаут.
 }
-// Здесь заканчивается функция assertImageLoaded.
+// Закрываем проверку рабочего изображения.
 
 export async function assertImageBroken(screen) {
-  // Объявляем assertImageBroken. async позволяет дождаться действий и вернуть результат вызывающей функции.
+// screen содержит отдельный локатор для битой картинки. Передаем его в ассерты ниже.
   await expect(screen.brokenImage).toHaveJSProperty("complete", true);
-  // Сравниваем результат с ожидаемым значением, указанным в проверке. await ждет выполнения условия для локатора до таймаута.
+  // У битой картинки complete тоже становится true. Браузер уже закончил попытку загрузки.
   await expect(screen.brokenImage).toHaveJSProperty("naturalWidth", 0);
-  // Проверяем, что битая картинка не загрузилась. await ждет выполнения условия для локатора до таймаута.
+  // naturalWidth равно 0, если браузер не получил данные о ширине картинки.
 }
-// Здесь заканчивается функция assertImageBroken.
+// Закрываем проверку битой картинки.
 
 export async function assertMissingPath(screen) {
-  // Объявляем assertMissingPath. async позволяет дождаться действий и вернуть результат вызывающей функции.
+// Эта функция получает тот же объект страницы. Локатор ссылки лежит в screen.brokenLink.
   await expect(screen.brokenLink).toHaveAttribute("href", "/practice/page-does-not-exist");
-  // Проверяем адрес битой ссылки. await ждет выполнения условия для локатора до таймаута.
-  // Первый аргумент - имя HTML-атрибута, второй - ожидаемое строковое значение.
+  // toHaveAttribute читает HTML-атрибут href и сверяет его с ожидаемым путем. Вкладка остается на месте.
 }
-// Здесь заканчивается функция assertMissingPath.
+// Закрываем проверку адреса ссылки.
