@@ -1,6 +1,16 @@
+
+
+
+//naturalWidth фактическая ширина загруженного изображения; у неудачной загрузки равна нулю
+
+//evaluate чтение DOM-свойства найденного элемента в браузере.
+
+//toHaveAttribute проверка href битой ссылки без перехода на нее.
+
 export class BrokenResourcesPage {
   // Все три флоу импортируют этот класс через export.
   // Каждый создает свой объект screen для вкладки, полученной из broken-links.spec.js.
+
   constructor(page) {
     // Строка new BrokenResourcesPage(page) во флоу вызывает этот constructor.
     // Параметр page - вкладка конкретного теста, которую ему выдал Playwright.
@@ -24,6 +34,7 @@ export class BrokenResourcesPage {
     // В assertions.js функция assertMissingPath() прочитает href именно у этой ссылки.
   }
   // К этому месту в объекте screen есть вкладка и четыре локатора для ассертов.
+
 
   async open() {
     // Флоу вызывает screen.open() на первом шаге после login(page).

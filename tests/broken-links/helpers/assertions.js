@@ -16,6 +16,7 @@ export async function assertImageLoaded(screen) {
   await expect(screen.validImage).toHaveJSProperty("complete", true);
   // Берем screen.validImage, то есть img с id "valid-image" из broken_links_page.js.
   // complete становится true после попытки загрузки. Затем читаем ширину, чтобы проверить ее результат.
+  //toHaveJSProperty проверяет JavaScript-свойство элемента. первый аргумент - имя свойства, второй - ожидаемое значение.
 
   await expect.poll(() => screen.validImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   // evaluate получает найденный img и читает naturalWidth прямо в браузере.
@@ -39,6 +40,7 @@ export async function assertImageBroken(screen) {
   // Если Playwright прочитает другое число, в ошибке второго шага будут ожидаемая и фактическая ширина.
 }
 // После успешного сравнения с нулем выполнение вернется во флоу битого изображения.
+
 
 export async function assertMissingPath(screen) {
   // Эту функцию вызывает functions_broken_link.js. screen приносит локатор ссылки из файла страницы.
