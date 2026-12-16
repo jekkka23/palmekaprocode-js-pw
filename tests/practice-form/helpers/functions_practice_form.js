@@ -32,12 +32,15 @@ export async function runPracticeFormCase(page, test) {
     // Внешний await дожидается завершения всего шага.
     await login(page);
     // В tests/helpers/login.js выполняется вход во вкладке из спеки. await ждет, пока откроется кабинет.
+    await page.waitForTimeout(3000);
     await form.open();
     // Метод open() из practice_form_page.js переводит эту же вкладку на тренажер. Затем проверим открытый
     // экран.
+    await page.waitForTimeout(3000);
     await assertFormOpen(form);
     // Передаем объект страницы в assertions.js. Там ждут заголовок через его heading.
     // Если он не появится, первый шаг остановится здесь.
+    await page.waitForTimeout(3000);
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
     // Лог подтверждает, что вход выполнен и найден заголовок нужного тренажера.
   });
@@ -47,6 +50,7 @@ export async function runPracticeFormCase(page, test) {
     // В отчете это действие видно отдельно от входа. Следующие строки выполняются внутри этого шага.
     await form.submit(data);
     // Метод ищем в practice_form_page.js. Он заполняет форму объектом data и отправляет его.
+    await page.waitForTimeout(3000);
     console.log("Шаг 2. Заполнить и отправить форму - выполнено");
     // Лог появится после завершения submit(). Результат действия проверяет отдельный ассерт.
   });
@@ -58,6 +62,7 @@ export async function runPracticeFormCase(page, test) {
     // В assertions.js эта функция ждет итоговое окно и сверяет ученика, регион и город с тем же data, который
     // ушел в submit().
     // Если ассерт упадет, ошибку ищем внутри "Шаг 3. Проверить итоговое окно".
+    await page.waitForTimeout(3000);
     console.log("Шаг 3. Проверить итоговое окно - выполнено");
     // Лог появится, когда assertSubmission() из assertions.js завершится успешно.
   });
