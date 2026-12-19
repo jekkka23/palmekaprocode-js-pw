@@ -1,22 +1,25 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из date_picker_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из date_picker_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertSelectedDates(screen, values) {
-  // Вызывается из functions_date_picker.js.
-  // Функция сверяет два значения полей и проверяет, что дата со временем появилась в результате.
-  await expect(screen.date).toHaveValue(values.date);
-  // Сравниваем value поля date-only со строкой values.date, которой заполнили его в enterDates().
-  await expect(screen.dateTime).toHaveValue(values.dateTime);
-  // Сравниваем value второго поля с values.dateTime, включая время.
-  await expect(screen.result).toContainText(values.dateTime);
-  // Смотрим на текст блока date-result. Он тоже должен содержать выбранную дату со временем.
+export async function assertDate(screen) {
+  await expect(screen.date).toHaveValue("2026-10-01");
+  // Проверяем выбранное значение поля.
+  await expect(screen.dateResult).toHaveText("2026-10-01");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.dateTimeResult).toHaveText("не выбраны");
+  // Сравниваем текст с ожидаемым.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertDateTime(screen) {
+  await expect(screen.dateTime).toHaveValue("2026-10-01T12:30");
+  // Проверяем выбранное значение поля.
+  await expect(screen.dateTimeResult).toHaveText("2026-10-01T12:30");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.dateResult).toHaveText("не выбрана");
+  // Сравниваем текст с ожидаемым.
+}

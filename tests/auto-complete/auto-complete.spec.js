@@ -1,16 +1,32 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runAutoCompleteCase } from "./helpers/functions_auto_complete.js";
-// В ./helpers/functions_auto_complete.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runSingleColorCase } from "./helpers/functions_auto_complete.js";
+// Флоу проверки: Выбрать один цвет.
+import { runMultipleColorsCase } from "./helpers/functions_multiple_colors.js";
+// Флоу проверки: Выбрать несколько цветов.
+import { runRemoveColorCase } from "./helpers/functions_remove_color.js";
+// Флоу проверки: Удалить выбранный цвет.
+import { runUnknownColorCase } from "./helpers/functions_unknown_color.js";
+// Флоу проверки: Неизвестный цвет без подсказок.
 
-test.describe("Виджеты: автодополнение", () => {
-  // Playwright покажет "Виджеты: автодополнение" как название группы в отчете.
-  test("подсказка добавляет цвет в теги", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runAutoCompleteCase(page, test);
-    // Передаем page и test в functions_auto_complete.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Автодополнение", () => {
+  test("Выбрать один цвет", async ({ page }) => {
+    await runSingleColorCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "подсказка добавляет цвет в теги".
+
+  test("Выбрать несколько цветов", async ({ page }) => {
+    await runMultipleColorsCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Удалить выбранный цвет", async ({ page }) => {
+    await runRemoveColorCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Неизвестный цвет без подсказок", async ({ page }) => {
+    await runUnknownColorCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

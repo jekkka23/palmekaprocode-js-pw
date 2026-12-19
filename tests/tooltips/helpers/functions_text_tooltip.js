@@ -1,0 +1,29 @@
+import { login } from "../../helpers/login.js";
+// Подключаем общий вход под учебным аккаунтом.
+import { TooltipsPage } from "../pages/tooltips_page.js";
+// Подключаем локаторы и действия тренажера.
+import { assertPageOpen, assertTextTooltip } from "./assertions.js";
+// Подключаем только проверки этого теста.
+
+export async function runTextTooltipCase(page, test) {
+  const screen = new TooltipsPage(page);
+  // Создаем объект тренажера для вкладки этого теста.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    await login(page);
+    // Входим под учебным аккаунтом.
+    await screen.open();
+    // Открываем тренажер.
+    await assertPageOpen(screen);
+    // Проверяем заголовок.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+  });
+
+  await test.step("Шаг 2. Навести указатель на текст", async () => {
+    await screen.hoverText();
+    // Выполняем действие из объекта страницы.
+    await assertTextTooltip(screen);
+    // Проверяем результат через assertions.js.
+    console.log("Шаг 2. Навести указатель на текст - выполнено");
+  });
+}

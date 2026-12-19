@@ -1,16 +1,25 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runTooltipsCase } from "./helpers/functions_tooltips.js";
-// В ./helpers/functions_tooltips.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runButtonTooltipCase } from "./helpers/functions_tooltips.js";
+// Флоу проверки: Проверить подсказку кнопки.
+import { runInputTooltipCase } from "./helpers/functions_input_tooltip.js";
+// Флоу проверки: Проверить подсказку поля.
+import { runTextTooltipCase } from "./helpers/functions_text_tooltip.js";
+// Флоу проверки: Проверить подсказку текста.
 
-test.describe("Виджеты: подсказки", () => {
-  // Playwright покажет "Виджеты: подсказки" как название группы в отчете.
-  test("наведение показывает подсказку кнопки", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runTooltipsCase(page, test);
-    // Передаем page и test в functions_tooltips.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Подсказки", () => {
+  test("Проверить подсказку кнопки", async ({ page }) => {
+    await runButtonTooltipCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "наведение показывает подсказку кнопки".
+
+  test("Проверить подсказку поля", async ({ page }) => {
+    await runInputTooltipCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Проверить подсказку текста", async ({ page }) => {
+    await runTextTooltipCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

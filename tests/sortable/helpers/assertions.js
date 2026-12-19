@@ -1,18 +1,28 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из sortable_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из sortable_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertCardOrder(screen) {
-  // Вызывается из functions_sortable.js.
-  // Функция сверяет полный порядок карточек после переноса первой к третьей.
+export async function assertDraggedOrder(screen) {
   await expect(screen.result).toHaveText("Два - Три - Один - Четыре - Пять - Шесть");
-  // В sort-result читаем весь список. После переноса "Один" стоит третьим, а остальные места тоже проверяются.
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.cards).toHaveText(["Два", "Три", "Один", "Четыре", "Пять", "Шесть"]);
+  // Сравниваем текст с ожидаемым.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertSwappedOrder(screen) {
+  await expect(screen.result).toHaveText("Два - Один - Три - Четыре - Пять - Шесть");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.cards).toHaveText(["Два", "Один", "Три", "Четыре", "Пять", "Шесть"]);
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertBoundaries(screen) {
+  await expect(screen.raiseFirst).toBeDisabled();
+  // Проверяем, что кнопка недоступна.
+  await expect(screen.lowerLast).toBeDisabled();
+  // Проверяем, что кнопка недоступна.
+}

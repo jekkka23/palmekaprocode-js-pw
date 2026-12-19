@@ -1,16 +1,18 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runSliderCase } from "./helpers/functions_slider.js";
-// В ./helpers/functions_slider.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runSliderStepCase } from "./helpers/functions_slider.js";
+// Флоу проверки: Изменить значение слайдера.
+import { runSliderLimitsCase } from "./helpers/functions_slider_limits.js";
+// Флоу проверки: Проверить границы слайдера.
 
-test.describe("Виджеты: слайдер", () => {
-  // Playwright покажет "Виджеты: слайдер" как название группы в отчете.
-  test("клавиши меняют значение слайдера", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runSliderCase(page, test);
-    // Передаем page и test в functions_slider.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Слайдер", () => {
+  test("Изменить значение слайдера", async ({ page }) => {
+    await runSliderStepCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "клавиши меняют значение слайдера".
+
+  test("Проверить границы слайдера", async ({ page }) => {
+    await runSliderLimitsCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

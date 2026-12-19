@@ -1,47 +1,35 @@
 import { login } from "../../helpers/login.js";
-// Общий вход лежит в tests/helpers/login.js. Флоу отдаст ему вкладку из спеки.
+// Подключаем общий вход под учебным аккаунтом.
 import { DraggablePage } from "../pages/draggable_page.js";
-// В draggable_page.js находятся локаторы и действия. Импортируем класс, чтобы связать их с вкладкой.
-import { assertPageOpen, assertPositionChanged } from "./assertions.js";
-// В assertions.js лежат проверки для шагов этого флоу. Здесь подключаем assertPageOpen, assertPositionChanged.
+// Подключаем локаторы и действия тренажера.
+import { assertPageOpen, assertInitialPosition, assertMovedPosition } from "./assertions.js";
+// Подключаем только проверки этого теста.
 
-export async function runDraggableCase(page, test) {
-  // Эту функцию вызывает draggable.spec.js. Она получает вкладку page и test для именованных шагов.
+export async function runMoveBoxCase(page, test) {
   const screen = new DraggablePage(page);
-  // Создаем screen из вкладки теста. Конструктор DraggablePage в draggable_page.js добавляет локаторы.
+  // Создаем объект тренажера для вкладки этого теста.
 
   await test.step("Шаг 1. Войти и открыть тренажер", async () => {
-    // Playwright объединяет вход и открытие экрана под одним названием в отчете.
-    // Внешний await дожидается завершения всего шага.
     await login(page);
-    // В tests/helpers/login.js выполняется вход во вкладке из спеки. await ждет, пока откроется кабинет.
+    // Входим под учебным аккаунтом.
     await screen.open();
-    // Метод open() из draggable_page.js переводит эту же вкладку на тренажер. Затем проверим открытый экран.
+    // Открываем тренажер.
     await assertPageOpen(screen);
-    // Передаем объект страницы в assertions.js. Там ждут заголовок через его heading.
-    // Если он не появится, первый шаг остановится здесь.
+    // Проверяем заголовок.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
-    // Лог подтверждает, что вход выполнен и найден заголовок нужного тренажера.
   });
-  // Закрываем шаг. Дальше флоу продолжит работу в этой же вкладке.
 
-  await test.step("Шаг 2. Переместить блок мышью", async () => {
-    // В отчете это действие видно отдельно от входа. Следующие строки выполняются внутри этого шага.
-    await screen.moveBox();
-    // Метод ищем в draggable_page.js. Он сохраняет стартовые координаты и двигает блок мышью.
-    console.log("Шаг 2. Переместить блок мышью - выполнено");
-    // Лог появится после завершения moveBox(). Результат действия проверяет отдельный ассерт.
+  await test.step("Шаг 2. Проверить начальные координаты", async () => {
+    await assertInitialPosition(screen);
+    // Проверяем результат через assertions.js.
+    console.log("Шаг 2. Проверить начальные координаты - выполнено");
   });
-  // Закрываем шаг. Дальше флоу продолжит работу в этой же вкладке.
 
-  await test.step("Шаг 3. Проверить результат", async () => {
-    // Этот шаг берет состояние после предыдущих действий. Имя шага будет видно рядом с ошибкой проверки.
-    await assertPositionChanged(screen);
-    // В assertions.js эта функция сравнивает новую подпись координат с сохраненной подписью before.
-    // Если ассерт упадет, ошибку ищем внутри "Шаг 3. Проверить результат".
-    console.log("Шаг 3. Проверить результат - выполнено");
-    // Лог появится, когда assertPositionChanged() из assertions.js завершится успешно.
+  await test.step("Шаг 3. Переместить блок", async () => {
+    await screen.moveBox(114, 79);
+    // Выполняем действие из объекта страницы.
+    await assertMovedPosition(screen);
+    // Проверяем результат через assertions.js.
+    console.log("Шаг 3. Переместить блок - выполнено");
   });
-  // Закрываем последний шаг проверки.
 }
-// Завершаем флоу. После успешных шагов управление возвращается в draggable.spec.js.

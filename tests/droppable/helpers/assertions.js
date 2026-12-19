@@ -1,20 +1,21 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из droppable_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из droppable_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertDropAccepted(screen) {
-  // Вызывается из functions_droppable.js.
-  // Функция сверяет сообщение в зоне сброса и ее класс после переноса.
   await expect(screen.zone).toHaveText("Элемент принят");
-  // В зоне drop-zone проверяем текст, который тренажер показывает после успешного сброса.
+  // Сравниваем текст с ожидаемым.
   await expect(screen.zone).toHaveClass(/dropped/);
-  // Регулярное выражение ищет dropped в классе зоны. Этот признак подтверждает смену состояния элемента.
+  // Проверяем класс элемента.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertDropReset(screen) {
+  await expect(screen.zone).toHaveText("Перетащите сюда");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.zone).not.toHaveClass(/dropped/);
+  // Проверяем класс элемента.
+}

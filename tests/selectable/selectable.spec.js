@@ -1,16 +1,18 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runSelectableCase } from "./helpers/functions_selectable.js";
-// В ./helpers/functions_selectable.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runSingleSelectionCase } from "./helpers/functions_selectable.js";
+// Флоу проверки: Выбрать и снять один элемент.
+import { runMultipleSelectionCase } from "./helpers/functions_multiple_selection.js";
+// Флоу проверки: Выбрать и снять все элементы.
 
-test.describe("Взаимодействия: выбор элементов", () => {
-  // Playwright покажет "Взаимодействия: выбор элементов" как название группы в отчете.
-  test("выбранные элементы появляются в результате", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runSelectableCase(page, test);
-    // Передаем page и test в functions_selectable.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Выбор элементов", () => {
+  test("Выбрать и снять один элемент", async ({ page }) => {
+    await runSingleSelectionCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "выбранные элементы появляются в результате".
+
+  test("Выбрать и снять все элементы", async ({ page }) => {
+    await runMultipleSelectionCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

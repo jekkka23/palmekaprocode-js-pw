@@ -1,18 +1,65 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из alerts_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из alerts_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
 export async function assertAlertResult(screen) {
-  // Вызывается из functions_alerts.js.
-  // Функция проверяет текст страницы после того, как обработчик принял alert.
+  expect(screen.dialog.type()).toBe("alert");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Обычное уведомление");
+  // Проверяем сообщение диалога.
   await expect(screen.result).toHaveText("Обычное уведомление закрыто");
-  // Читаем абзац alert-result из alerts_page.js. Сообщение должно подтвердить закрытие обычного уведомления.
+  // Сравниваем текст с ожидаемым.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertDelayedAlertResult(screen) {
+  expect(screen.dialog.type()).toBe("alert");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Прошло 5 секунд");
+  // Проверяем сообщение диалога.
+  await expect(screen.result).toHaveText("Отложенное уведомление закрыто");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertConfirmAcceptResult(screen) {
+  expect(screen.dialog.type()).toBe("confirm");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Продолжить проверку?");
+  // Проверяем сообщение диалога.
+  await expect(screen.result).toHaveText("Нажата кнопка ОК");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertConfirmCancelResult(screen) {
+  expect(screen.dialog.type()).toBe("confirm");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Продолжить проверку?");
+  // Проверяем сообщение диалога.
+  await expect(screen.result).toHaveText("Нажата кнопка Отмена");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertPromptAcceptResult(screen) {
+  expect(screen.dialog.type()).toBe("prompt");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Введите имя для отчета");
+  // Проверяем сообщение диалога.
+  expect(screen.dialog.defaultValue()).toBe("Тестировщик");
+  // Проверяем начальный текст поля prompt.
+  await expect(screen.result).toHaveText("Введено: Мария");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertPromptCancelResult(screen) {
+  expect(screen.dialog.type()).toBe("prompt");
+  // Проверяем тип диалога.
+  expect(screen.dialog.message()).toBe("Введите имя для отчета");
+  // Проверяем сообщение диалога.
+  expect(screen.dialog.defaultValue()).toBe("Тестировщик");
+  // Проверяем начальный текст поля prompt.
+  await expect(screen.result).toHaveText("Ввод отменен");
+  // Сравниваем текст с ожидаемым.
+}

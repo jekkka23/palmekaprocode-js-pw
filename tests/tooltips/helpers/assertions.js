@@ -1,21 +1,28 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из tooltips_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из tooltips_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertTooltipVisible(screen) {
-  // Вызывается из functions_tooltips.js.
-  // Функция сверяет данные подсказки и отображение CSS-псевдоэлемента после наведения.
-  await expect(screen.wrapper).toHaveAttribute("data-tip", "Подсказка у кнопки");
-  // У wrapper читаем data-tip. Этот атрибут задает текст, который CSS выводит в подсказке.
-  await expect.poll(() => screen.wrapper.evaluate((node) => getComputedStyle(node, "::after").visibility)).toBe("visible");
-  // evaluate читает вычисленный стиль ::after в браузере. expect.poll повторяет чтение до visibility со
-  // значением visible.
+export async function assertButtonTooltip(screen) {
+  await expect(screen.buttonWrapper).toHaveAttribute("data-tip", "Подсказка у кнопки");
+  // Сравниваем значение атрибута.
+  await expect.poll(() => screen.buttonWrapper.evaluate((node) => getComputedStyle(node, "::after").visibility)).toBe("visible");
+  // Дожидаемся появления CSS-подсказки.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertInputTooltip(screen) {
+  await expect(screen.inputWrapper).toHaveAttribute("data-tip", "Подсказка у поля");
+  // Сравниваем значение атрибута.
+  await expect.poll(() => screen.inputWrapper.evaluate((node) => getComputedStyle(node, "::after").visibility)).toBe("visible");
+  // Дожидаемся появления CSS-подсказки.
+}
+
+export async function assertTextTooltip(screen) {
+  await expect(screen.textWrapper).toHaveAttribute("data-tip", "Подсказка у текста");
+  // Сравниваем значение атрибута.
+  await expect.poll(() => screen.textWrapper.evaluate((node) => getComputedStyle(node, "::after").visibility)).toBe("visible");
+  // Дожидаемся появления CSS-подсказки.
+}

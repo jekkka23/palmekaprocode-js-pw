@@ -1,20 +1,46 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из tabs_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из tabs_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertSelectedPanel(screen) {
-  // Вызывается из functions_tabs.js.
-  // Функция проверяет признак выбранной вкладки и текст ее панели.
-  await expect(screen.origin).toHaveAttribute("aria-selected", "true");
-  // Читаем aria-selected у кнопки origin после openOrigin(). Значение true помечает выбранную вкладку.
-  await expect(screen.panel).toContainText("Ожидаемый результат берется из требований");
-  // Локатор panel указывает на связанную панель. Проверяем, что открыто ее содержимое про требования.
+export async function assertWhatPanel(screen) {
+  await expect(screen.whatButton).toHaveAttribute("aria-selected", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.whatPanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.whatPanel).toHaveText("Тестирование исследует продукт и сравнивает фактическое поведение с ожидаемым.");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.originButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.useButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertOriginPanel(screen) {
+  await expect(screen.originButton).toHaveAttribute("aria-selected", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.originPanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.originPanel).toHaveText("Ожидаемый результат берется из требований, договоренностей, стандартов и потребностей пользователя.");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.whatButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.useButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
+}
+
+export async function assertUsePanel(screen) {
+  await expect(screen.useButton).toHaveAttribute("aria-selected", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.usePanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.usePanel).toHaveText("Хорошая проверка снижает неопределенность и помогает принять решение о выпуске продукта.");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.whatButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.originButton).toHaveAttribute("aria-selected", "false");
+  // Сравниваем значение атрибута.
+}

@@ -1,16 +1,46 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runAlertsCase } from "./helpers/functions_alerts.js";
-// В ./helpers/functions_alerts.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runAlertCase } from "./helpers/functions_alerts.js";
+// Флоу проверки: Показать alert.
+import { runDelayedAlertCase } from "./helpers/functions_delayed_alert.js";
+// Флоу проверки: Alert через 5 секунд.
+import { runConfirmAcceptCase } from "./helpers/functions_confirm_accept.js";
+// Флоу проверки: Показать confirm и нажать OK.
+import { runConfirmCancelCase } from "./helpers/functions_confirm_cancel.js";
+// Флоу проверки: Показать confirm и нажать Отмена.
+import { runPromptAcceptCase } from "./helpers/functions_prompt_accept.js";
+// Флоу проверки: Показать prompt и ввести имя.
+import { runPromptCancelCase } from "./helpers/functions_prompt_cancel.js";
+// Флоу проверки: Показать prompt и нажать Отмена.
 
-test.describe("Окна и уведомления: alert", () => {
-  // Playwright покажет "Окна и уведомления: alert" как название группы в отчете.
-  test("alert закрывается и показывает результат", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runAlertsCase(page, test);
-    // Передаем page и test в functions_alerts.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Уведомления", () => {
+  test("Показать alert", async ({ page }) => {
+    await runAlertCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "alert закрывается и показывает результат".
+
+  test("Alert через 5 секунд", async ({ page }) => {
+    await runDelayedAlertCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Показать confirm и нажать OK", async ({ page }) => {
+    await runConfirmAcceptCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Показать confirm и нажать Отмена", async ({ page }) => {
+    await runConfirmCancelCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Показать prompt и ввести имя", async ({ page }) => {
+    await runPromptAcceptCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Показать prompt и нажать Отмена", async ({ page }) => {
+    await runPromptCancelCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

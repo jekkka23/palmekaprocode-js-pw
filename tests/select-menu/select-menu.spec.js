@@ -1,16 +1,25 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runSelectMenuCase } from "./helpers/functions_select_menu.js";
-// В ./helpers/functions_select_menu.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runValueSelectCase } from "./helpers/functions_select_menu.js";
+// Флоу проверки: Выбрать значение.
+import { runRoleSelectCase } from "./helpers/functions_role_select.js";
+// Флоу проверки: Выбрать роль.
+import { runColorsSelectCase } from "./helpers/functions_colors_select.js";
+// Флоу проверки: Выбрать несколько цветов.
 
-test.describe("Виджеты: селекты", () => {
-  // Playwright покажет "Виджеты: селекты" как название группы в отчете.
-  test("селекты сохраняют одиночный и множественный выбор", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runSelectMenuCase(page, test);
-    // Передаем page и test в functions_select_menu.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Селекты", () => {
+  test("Выбрать значение", async ({ page }) => {
+    await runValueSelectCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "селекты сохраняют одиночный и множественный выбор".
+
+  test("Выбрать роль", async ({ page }) => {
+    await runRoleSelectCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Выбрать несколько цветов", async ({ page }) => {
+    await runColorsSelectCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

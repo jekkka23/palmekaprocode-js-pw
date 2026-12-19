@@ -1,0 +1,37 @@
+import { login } from "../../helpers/login.js";
+// Подключаем общий вход под учебным аккаунтом.
+import { SelectablePage } from "../pages/selectable_page.js";
+// Подключаем локаторы и действия тренажера.
+import { assertPageOpen, assertAllSelected, assertEmptySelection } from "./assertions.js";
+// Подключаем только проверки этого теста.
+
+export async function runMultipleSelectionCase(page, test) {
+  const screen = new SelectablePage(page);
+  // Создаем объект тренажера для вкладки этого теста.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    await login(page);
+    // Входим под учебным аккаунтом.
+    await screen.open();
+    // Открываем тренажер.
+    await assertPageOpen(screen);
+    // Проверяем заголовок.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+  });
+
+  await test.step("Шаг 2. Выбрать шесть элементов", async () => {
+    await screen.toggleAll();
+    // Выполняем действие из объекта страницы.
+    await assertAllSelected(screen);
+    // Проверяем результат через assertions.js.
+    console.log("Шаг 2. Выбрать шесть элементов - выполнено");
+  });
+
+  await test.step("Шаг 3. Снять шесть элементов", async () => {
+    await screen.toggleAll();
+    // Выполняем действие из объекта страницы.
+    await assertEmptySelection(screen);
+    // Проверяем результат через assertions.js.
+    console.log("Шаг 3. Снять шесть элементов - выполнено");
+  });
+}

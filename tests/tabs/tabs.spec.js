@@ -1,16 +1,25 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runTabsCase } from "./helpers/functions_tabs.js";
-// В ./helpers/functions_tabs.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runWhatTabCase } from "./helpers/functions_tabs.js";
+// Флоу проверки: Открыть вкладку "Что".
+import { runOriginTabCase } from "./helpers/functions_origin_tab.js";
+// Флоу проверки: Открыть вкладку "Откуда".
+import { runUseTabCase } from "./helpers/functions_use_tab.js";
+// Флоу проверки: Открыть вкладку "Польза".
 
-test.describe("Виджеты: вкладки", () => {
-  // Playwright покажет "Виджеты: вкладки" как название группы в отчете.
-  test("выбранная вкладка меняет панель", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runTabsCase(page, test);
-    // Передаем page и test в functions_tabs.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Вкладки", () => {
+  test("Открыть вкладку \"Что\"", async ({ page }) => {
+    await runWhatTabCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "выбранная вкладка меняет панель".
+
+  test("Открыть вкладку \"Откуда\"", async ({ page }) => {
+    await runOriginTabCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Открыть вкладку \"Польза\"", async ({ page }) => {
+    await runUseTabCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

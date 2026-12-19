@@ -40,10 +40,10 @@
 ## Блок 6. UI: Окна и уведомления
 
 21. [Окна браузера: вкладка, окно и сообщение](lessons/21-ui-browser-windows.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-browser-windows)
-22. [Окна и уведомления: alert](lessons/22-ui-alerts.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-alerts)
-23. [Окна и уведомления: iframe](lessons/23-ui-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-frames)
-24. [Окна и уведомления: вложенные iframe](lessons/24-ui-nested-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-nested-frames)
-25. [Окна и уведомления: модальное окно](lessons/25-playwright-windows.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/playwright-windows)
+22. [Уведомления: alert, confirm и prompt](lessons/22-ui-alerts.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-alerts)
+23. [Фреймы: большой и маленький iframe](lessons/23-ui-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-frames)
+24. [Вложенные фреймы](lessons/24-ui-nested-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-nested-frames)
+25. [Модальные окна: маленькое и большое](lessons/25-playwright-windows.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/playwright-windows)
 
 ## Блок 7. UI: Виджеты
 

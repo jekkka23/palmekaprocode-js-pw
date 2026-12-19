@@ -1,16 +1,39 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runMenuCase } from "./helpers/functions_menu.js";
-// В ./helpers/functions_menu.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runHomeMenuCase } from "./helpers/functions_menu.js";
+// Флоу проверки: Нажать "Главная".
+import { runAboutMenuCase } from "./helpers/functions_about_menu.js";
+// Флоу проверки: Нажать "О школе".
+import { runWebMenuCase } from "./helpers/functions_web_menu.js";
+// Флоу проверки: Открыть Веб-приложения.
+import { runAndroidMenuCase } from "./helpers/functions_android_menu.js";
+// Флоу проверки: Открыть Android.
+import { runIosMenuCase } from "./helpers/functions_ios_menu.js";
+// Флоу проверки: Открыть iOS с клавиатурным фокусом.
 
-test.describe("Виджеты: меню", () => {
-  // Playwright покажет "Виджеты: меню" как название группы в отчете.
-  test("наведение открывает вложенный пункт Android", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runMenuCase(page, test);
-    // Передаем page и test в functions_menu.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Меню", () => {
+  test("Нажать \"Главная\"", async ({ page }) => {
+    await runHomeMenuCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "наведение открывает вложенный пункт Android".
+
+  test("Нажать \"О школе\"", async ({ page }) => {
+    await runAboutMenuCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Открыть Веб-приложения", async ({ page }) => {
+    await runWebMenuCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Открыть Android", async ({ page }) => {
+    await runAndroidMenuCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Открыть iOS с клавиатурным фокусом", async ({ page }) => {
+    await runIosMenuCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

@@ -1,32 +1,55 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
-export async function assertInitiallyClosed(accordion) {
-  // Вызывается из functions_accordion.js.
-  // Функция проверяет заголовок и свернутое состояние кнопки до первого клика.
-  await expect(accordion.heading).toBeVisible();
-  // heading из accordion_page.js подтверждает, что открыли правильный тренажер.
-  await expect(accordion.button).toHaveAttribute("aria-expanded", "false");
-  // До первого клика читаем aria-expanded кнопки. Значение false означает свернутый раздел.
+export async function assertPageOpen(screen) {
+  await expect(screen.heading).toBeVisible();
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertExpanded(accordion) {
-  // Вызывается из functions_accordion.js.
-  // Функция проверяет true у кнопки и текст панели после первого клика.
-  await expect(accordion.button).toHaveAttribute("aria-expanded", "true");
-  // У той же кнопки после клика должно быть aria-expanded со значением true.
-  await expect(accordion.panel).toContainText("Автоматизация полезна");
-  // Из panel читаем текст раскрытой части. Ожидаемый фрагмент подтверждает, что раскрыт нужный раздел.
+export async function assertQualityExpanded(screen) {
+  await expect(screen.qualityButton).toHaveAttribute("aria-expanded", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.qualityPanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.qualityPanel).toHaveText("Качество показывает, насколько продукт решает задачи пользователя и соответствует согласованным требованиям.");
+  // Сравниваем текст с ожидаемым.
 }
-// При ошибке флоу укажет "Шаг 2. Раскрыть раздел".
 
-export async function assertCollapsed(accordion) {
-  // Вызывается из functions_accordion.js.
-  // Функция проверяет false у кнопки и скрытие панели после повторного клика.
-  await expect(accordion.button).toHaveAttribute("aria-expanded", "false");
-  // Повторный клик должен вернуть aria-expanded к false.
-  await expect(accordion.panel).toBeHidden();
-  // По локатору panel ждем, пока содержимое снова станет скрытым.
+export async function assertQualityCollapsed(screen) {
+  await expect(screen.qualityButton).toHaveAttribute("aria-expanded", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.qualityPanel).toBeHidden();
+  // Проверяем, что элемент скрыт или удален.
 }
-// При ошибке флоу укажет "Шаг 3. Закрыть раздел".
+
+export async function assertTestingExpanded(screen) {
+  await expect(screen.testingButton).toHaveAttribute("aria-expanded", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.testingPanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.testingPanel).toHaveText("Тестирование дает команде информацию о рисках, дефектах и готовности продукта к использованию.");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertTestingCollapsed(screen) {
+  await expect(screen.testingButton).toHaveAttribute("aria-expanded", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.testingPanel).toBeHidden();
+  // Проверяем, что элемент скрыт или удален.
+}
+
+export async function assertAutomationExpanded(screen) {
+  await expect(screen.automationButton).toHaveAttribute("aria-expanded", "true");
+  // Сравниваем значение атрибута.
+  await expect(screen.automationPanel).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.automationPanel).toHaveText("Автоматизация полезна для частых, стабильных и повторяемых проверок с понятным ожидаемым результатом.");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertAutomationCollapsed(screen) {
+  await expect(screen.automationButton).toHaveAttribute("aria-expanded", "false");
+  // Сравниваем значение атрибута.
+  await expect(screen.automationPanel).toBeHidden();
+  // Проверяем, что элемент скрыт или удален.
+}

@@ -1,16 +1,18 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runDatePickerCase } from "./helpers/functions_date_picker.js";
-// В ./helpers/functions_date_picker.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runDateCase } from "./helpers/functions_date_picker.js";
+// Флоу проверки: Выбрать дату.
+import { runDateTimeCase } from "./helpers/functions_date_time.js";
+// Флоу проверки: Выбрать дату и время.
 
-test.describe("Виджеты: выбор даты", () => {
-  // Playwright покажет "Виджеты: выбор даты" как название группы в отчете.
-  test("дата и время попадают в результат", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runDatePickerCase(page, test);
-    // Передаем page и test в functions_date_picker.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Выбор даты", () => {
+  test("Выбрать дату", async ({ page }) => {
+    await runDateCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "дата и время попадают в результат".
+
+  test("Выбрать дату и время", async ({ page }) => {
+    await runDateTimeCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

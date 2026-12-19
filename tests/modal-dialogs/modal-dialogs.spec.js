@@ -1,16 +1,18 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runModalCase } from "./helpers/functions_modal_dialogs.js";
-// В ./helpers/functions_modal_dialogs.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runSmallModalCase } from "./helpers/functions_modal_dialogs.js";
+// Флоу проверки: Маленькое окно открывается и закрывается.
+import { runLargeModalCase } from "./helpers/functions_large_modal.js";
+// Флоу проверки: Большое окно открывается и закрывается.
 
-test.describe("Окна и уведомления: модальное окно", () => {
-  // Playwright покажет "Окна и уведомления: модальное окно" как название группы в отчете.
-  test("маленькое окно открывается и закрывается", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runModalCase(page, test);
-    // Передаем page и test в functions_modal_dialogs.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Модальные окна", () => {
+  test("Маленькое окно открывается и закрывается", async ({ page }) => {
+    await runSmallModalCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "маленькое окно открывается и закрывается".
+
+  test("Большое окно открывается и закрывается", async ({ page }) => {
+    await runLargeModalCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

@@ -1,20 +1,34 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из menu_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из menu_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем заголовок тренажера.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertAndroidItem(screen) {
-  // Вызывается из functions_menu.js.
-  // Функция проверяет, что после двух наведений появилась ссылка Android с нужной подписью.
-  await expect(screen.android).toBeVisible();
-  // screen.android определен в menu_page.js. Ждем видимости ссылки после обоих наведений.
-  await expect(screen.android).toHaveText("Android");
-  // У найденной ссылки дополнительно проверяем точный видимый текст.
+export async function assertMenuDestination(screen) {
+  await expect(screen.page).toHaveURL(/#menu$/);
+  // Сверяем адрес страницы после перехода.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertProductsMenu(screen) {
+  await expect(screen.web).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.web).toHaveText("Веб-приложения");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.mobile).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.mobile).toHaveText("Мобильные приложения");
+  // Сравниваем текст с ожидаемым.
+}
+
+export async function assertMobileMenu(screen) {
+  await expect(screen.android).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.android).toHaveText("Android");
+  // Сравниваем текст с ожидаемым.
+  await expect(screen.ios).toBeVisible();
+  // Проверяем видимость элемента.
+  await expect(screen.ios).toHaveText("iOS");
+  // Сравниваем текст с ожидаемым.
+}

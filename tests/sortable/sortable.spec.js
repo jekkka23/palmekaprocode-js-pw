@@ -1,16 +1,25 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runSortableCase } from "./helpers/functions_sortable.js";
-// В ./helpers/functions_sortable.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runDragSortCase } from "./helpers/functions_sortable.js";
+// Флоу проверки: Перетащить первую карточку к третьей.
+import { runRaiseCardCase } from "./helpers/functions_raise_card.js";
+// Флоу проверки: Поднять карточку кнопкой.
+import { runLowerCardCase } from "./helpers/functions_lower_card.js";
+// Флоу проверки: Опустить карточку кнопкой.
 
-test.describe("Взаимодействия: сортировка", () => {
-  // Playwright покажет "Взаимодействия: сортировка" как название группы в отчете.
-  test("перетаскивание меняет порядок карточек", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runSortableCase(page, test);
-    // Передаем page и test в functions_sortable.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Сортировка", () => {
+  test("Перетащить первую карточку к третьей", async ({ page }) => {
+    await runDragSortCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "перетаскивание меняет порядок карточек".
+
+  test("Поднять карточку кнопкой", async ({ page }) => {
+    await runRaiseCardCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Опустить карточку кнопкой", async ({ page }) => {
+    await runLowerCardCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

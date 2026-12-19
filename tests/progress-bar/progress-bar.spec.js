@@ -1,16 +1,25 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runProgressBarCase } from "./helpers/functions_progress_bar.js";
-// В ./helpers/functions_progress_bar.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runProgressCompleteCase } from "./helpers/functions_progress_bar.js";
+// Флоу проверки: Запустить прогресс до 100%.
+import { runProgressStopCase } from "./helpers/functions_progress_stop.js";
+// Флоу проверки: Остановить прогресс.
+import { runProgressResetCase } from "./helpers/functions_progress_reset.js";
+// Флоу проверки: Сбросить прогресс.
 
-test.describe("Виджеты: прогресс-бар", () => {
-  // Playwright покажет "Виджеты: прогресс-бар" как название группы в отчете.
-  test("прогресс начинается и сбрасывается", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runProgressBarCase(page, test);
-    // Передаем page и test в functions_progress_bar.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Прогресс-бар", () => {
+  test("Запустить прогресс до 100%", async ({ page }) => {
+    await runProgressCompleteCase(page, test);
+    // Запускаем только флоу этого теста.
   });
-  // Закрываем тест "прогресс начинается и сбрасывается".
+
+  test("Остановить прогресс", async ({ page }) => {
+    await runProgressStopCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
+
+  test("Сбросить прогресс", async ({ page }) => {
+    await runProgressResetCase(page, test);
+    // Запускаем только флоу этого теста.
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.
