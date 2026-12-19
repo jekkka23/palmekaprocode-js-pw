@@ -22,6 +22,8 @@ export async function runAutomationCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -30,6 +32,8 @@ export async function runAutomationCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertAutomationExpanded(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Раскрыть \"Когда нужна автоматизация?\" - выполнено");
   });
 
@@ -38,6 +42,8 @@ export async function runAutomationCase(page, test) {
     // Проверяем результат через assertions.js.
     await assertTestingCollapsed(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Проверить остальные разделы - выполнено");
   });
 
@@ -46,6 +52,8 @@ export async function runAutomationCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertAutomationCollapsed(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 4. Свернуть \"Когда нужна автоматизация?\" - выполнено");
   });
 }

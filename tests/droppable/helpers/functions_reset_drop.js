@@ -16,6 +16,8 @@ export async function runResetDropCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -24,6 +26,8 @@ export async function runResetDropCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertDropAccepted(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Перетащить элемент - выполнено");
   });
 
@@ -32,6 +36,8 @@ export async function runResetDropCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertDropReset(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Нажать \"Сбросить\" - выполнено");
   });
 }

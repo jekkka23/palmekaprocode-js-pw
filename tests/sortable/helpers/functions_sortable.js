@@ -16,6 +16,8 @@ export async function runDragSortCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -24,6 +26,8 @@ export async function runDragSortCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertDraggedOrder(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Перетащить Один к Три - выполнено");
   });
 }

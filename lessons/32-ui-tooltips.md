@@ -40,6 +40,8 @@
 
 В спеке 3 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Проверить подсказку кнопки
 
 Функция `runButtonTooltipCase()` в [tests/tooltips/helpers/functions_tooltips.js](../tests/tooltips/helpers/functions_tooltips.js).

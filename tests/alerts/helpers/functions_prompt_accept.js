@@ -16,18 +16,24 @@ export async function runPromptAcceptCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
   await test.step("Шаг 2. Показать prompt и ввести имя", async () => {
     await screen.acceptPrompt();
     // Выполняем действие из объекта страницы.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Показать prompt и ввести имя - выполнено");
   });
 
   await test.step("Шаг 3. Проверить результат", async () => {
     await assertPromptAcceptResult(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Проверить результат - выполнено");
   });
 }

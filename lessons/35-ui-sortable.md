@@ -39,6 +39,8 @@
 
 В спеке 3 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Перетащить первую карточку к третьей
 
 Функция `runDragSortCase()` в [tests/sortable/helpers/functions_sortable.js](../tests/sortable/helpers/functions_sortable.js).

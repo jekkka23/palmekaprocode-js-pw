@@ -16,18 +16,24 @@ export async function runAlertCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
   await test.step("Шаг 2. Показать alert", async () => {
     await screen.acceptAlert();
     // Выполняем действие из объекта страницы.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Показать alert - выполнено");
   });
 
   await test.step("Шаг 3. Проверить результат", async () => {
     await assertAlertResult(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Проверить результат - выполнено");
   });
 }

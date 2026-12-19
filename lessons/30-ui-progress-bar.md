@@ -39,6 +39,8 @@
 
 В спеке 3 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Запустить прогресс до 100%
 
 Функция `runProgressCompleteCase()` в [tests/progress-bar/helpers/functions_progress_bar.js](../tests/progress-bar/helpers/functions_progress_bar.js).

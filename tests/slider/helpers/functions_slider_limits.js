@@ -16,6 +16,8 @@ export async function runSliderLimitsCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -26,6 +28,8 @@ export async function runSliderLimitsCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertMinimum(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Проверить минимум - выполнено");
   });
 
@@ -36,6 +40,8 @@ export async function runSliderLimitsCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertMaximum(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Проверить максимум - выполнено");
   });
 }

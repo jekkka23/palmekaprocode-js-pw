@@ -36,6 +36,8 @@
 
 В спеке 2 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Проверить родительский фрейм
 
 Функция `runParentFrameCase()` в [tests/nested-frames/helpers/functions_nested_frames.js](../tests/nested-frames/helpers/functions_nested_frames.js).

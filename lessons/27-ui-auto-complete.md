@@ -41,6 +41,8 @@
 
 В спеке 4 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Выбрать один цвет
 
 Функция `runSingleColorCase()` в [tests/auto-complete/helpers/functions_auto_complete.js](../tests/auto-complete/helpers/functions_auto_complete.js).

@@ -36,6 +36,8 @@
 
 В спеке 2 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Маленькое окно открывается и закрывается
 
 Функция `runSmallModalCase()` в [tests/modal-dialogs/helpers/functions_modal_dialogs.js](../tests/modal-dialogs/helpers/functions_modal_dialogs.js).

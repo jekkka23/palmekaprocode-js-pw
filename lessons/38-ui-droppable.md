@@ -36,6 +36,8 @@
 
 В спеке 2 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Перетащить элемент в зону сброса
 
 Функция `runDropCase()` в [tests/droppable/helpers/functions_droppable.js](../tests/droppable/helpers/functions_droppable.js).

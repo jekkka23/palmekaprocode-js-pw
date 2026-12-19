@@ -47,6 +47,8 @@
 
 В спеке 6 независимых тестов. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Показать alert
 
 Функция `runAlertCase()` в [tests/alerts/helpers/functions_alerts.js](../tests/alerts/helpers/functions_alerts.js).

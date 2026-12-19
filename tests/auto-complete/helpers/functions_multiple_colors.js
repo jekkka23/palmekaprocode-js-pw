@@ -16,6 +16,8 @@ export async function runMultipleColorsCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -26,6 +28,8 @@ export async function runMultipleColorsCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertTwoColors(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Выбрать Синий и Красный - выполнено");
   });
 }

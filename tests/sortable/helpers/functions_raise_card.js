@@ -16,12 +16,16 @@ export async function runRaiseCardCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
   await test.step("Шаг 2. Проверить границы", async () => {
     await assertBoundaries(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Проверить границы - выполнено");
   });
 
@@ -30,6 +34,8 @@ export async function runRaiseCardCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertSwappedOrder(screen);
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Поднять Два - выполнено");
   });
 }

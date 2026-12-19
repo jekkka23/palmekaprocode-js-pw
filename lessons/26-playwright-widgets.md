@@ -38,6 +38,8 @@
 
 В спеке 3 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
 
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
 ### Флоу 1. Что такое качество? - раскрытие и сворачивание
 
 Функция `runQualityCase()` в [tests/accordion/helpers/functions_accordion.js](../tests/accordion/helpers/functions_accordion.js).

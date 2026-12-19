@@ -16,6 +16,8 @@ export async function runSliderStepCase(page, test) {
     // Открываем тренажер.
     await assertPageOpen(screen);
     // Проверяем заголовок.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
   });
 
@@ -26,6 +28,8 @@ export async function runSliderStepCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertSliderValue(screen, "1");
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 2. Увеличить значение - выполнено");
   });
 
@@ -34,6 +38,8 @@ export async function runSliderStepCase(page, test) {
     // Выполняем действие из объекта страницы.
     await assertSliderValue(screen, "0");
     // Проверяем результат через assertions.js.
+    await page.waitForTimeout(3000);
+    // Пауза 3 секунды, чтобы увидеть результат шага в браузере.
     console.log("Шаг 3. Уменьшить значение - выполнено");
   });
 }
