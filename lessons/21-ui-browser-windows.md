@@ -18,14 +18,16 @@
 
 ## Какие файлы понадобятся
 
-Пишите файлы в указанном порядке.
+Пишите файлы в указанном порядке. В каждом файле хелпера находится одна функция для отдельного теста.
 
-В разборе 4 файла.
+В разборе 6 файлов.
 
 1. [tests/browser-windows/pages/browser_windows_page.js](../tests/browser-windows/pages/browser_windows_page.js) - BrowserWindowsPage хранит локаторы трех кнопок и методы openNewTab(), openNewWindow(), openMessage().
 2. [tests/browser-windows/helpers/assertions.js](../tests/browser-windows/helpers/assertions.js) - В assertions.js проверяем заголовок тренажера и тексты трех открываемых страниц.
-3. [tests/browser-windows/helpers/functions_browser_windows.js](../tests/browser-windows/helpers/functions_browser_windows.js) - Три независимых флоу: runOpenNewTabCase(), runOpenNewWindowCase() и runOpenMessageCase().
-4. [tests/browser-windows/browser-windows.spec.js](../tests/browser-windows/browser-windows.spec.js) - В одной спеке три независимых теста, по одному для каждой кнопки.
+3. [tests/browser-windows/helpers/functions_browser_windows.js](../tests/browser-windows/helpers/functions_browser_windows.js) - Один флоу для теста "Кнопка открывает новую вкладку".
+4. [tests/browser-windows/helpers/functions_open_new_window.js](../tests/browser-windows/helpers/functions_open_new_window.js) - Один флоу для теста "Кнопка открывает новое окно".
+5. [tests/browser-windows/helpers/functions_open_message.js](../tests/browser-windows/helpers/functions_open_message.js) - Один флоу для теста "Кнопка открывает сообщение".
+6. [tests/browser-windows/browser-windows.spec.js](../tests/browser-windows/browser-windows.spec.js) - Одна спека с 3 независимыми тестами, каждый вызывает функцию из своего файла.
 
 ## Термины урока
 
@@ -39,7 +41,13 @@
 
 ## Флоу автотеста по шагам
 
-### Кнопка открывает новую вкладку
+В спеке 3 независимых теста. Каждому тесту соответствует один флоу и один отдельный файл хелпера.
+
+В конце каждого шага есть учебная пауза await page.waitForTimeout(3000). При запуске с --headed она дает три секунды, чтобы увидеть результат действия и проверки.
+
+### Флоу 1. Кнопка открывает новую вкладку
+
+Функция `runOpenNewTabCase()` в [tests/browser-windows/helpers/functions_browser_windows.js](../tests/browser-windows/helpers/functions_browser_windows.js).
 
 Есть учебный аккаунт с доступом к тренажерам.
 
@@ -47,7 +55,9 @@
 2. **Открыть новую вкладку.** Начать ждать popup, нажать кнопку "Открыть новую вкладку" и получить Page. Ожидаемый результат. Открылась страница с содержимым "Новая вкладка".
 3. **Проверить новую вкладку.** Сравнить заголовок и абзац на открывшейся странице. Ожидаемый результат. Заголовок "Новая вкладка". Текст "Это отдельная страница для проверки переключения вкладок.".
 
-### Кнопка открывает новое окно
+### Флоу 2. Кнопка открывает новое окно
+
+Функция `runOpenNewWindowCase()` в [tests/browser-windows/helpers/functions_open_new_window.js](../tests/browser-windows/helpers/functions_open_new_window.js).
 
 Есть учебный аккаунт с доступом к тренажерам.
 
@@ -55,7 +65,9 @@
 2. **Открыть новое окно.** Начать ждать popup, нажать кнопку "Открыть новое окно" и получить Page. Ожидаемый результат. Открылась страница с содержимым "Новое окно".
 3. **Проверить новое окно.** Сравнить заголовок и абзац на открывшейся странице. Ожидаемый результат. Заголовок "Новое окно". Текст "Проверьте размер, заголовок и возврат в исходное окно.".
 
-### Кнопка открывает сообщение
+### Флоу 3. Кнопка открывает сообщение
+
+Функция `runOpenMessageCase()` в [tests/browser-windows/helpers/functions_open_message.js](../tests/browser-windows/helpers/functions_open_message.js).
 
 Есть учебный аккаунт с доступом к тренажерам.
 
@@ -63,7 +75,7 @@
 2. **Открыть сообщение.** Начать ждать popup, нажать кнопку "Открыть сообщение" и получить Page. Ожидаемый результат. Открылась страница с содержимым "Учебное сообщение".
 3. **Проверить сообщение.** Сравнить заголовок и абзац на открывшейся странице. Ожидаемый результат. Заголовок "Учебное сообщение". Текст "Автотест должен найти этот текст в новом контексте браузера.".
 
-## Файл 1 из 4. tests/browser-windows/pages/browser_windows_page.js
+## Файл 1 из 6. tests/browser-windows/pages/browser_windows_page.js
 
 BrowserWindowsPage хранит локаторы трех кнопок и методы openNewTab(), openNewWindow(), openMessage().
 
@@ -73,7 +85,7 @@ BrowserWindowsPage хранит локаторы трех кнопок и мет
 
 [Открыть готовый файл](../tests/browser-windows/pages/browser_windows_page.js)
 
-## Файл 2 из 4. tests/browser-windows/helpers/assertions.js
+## Файл 2 из 6. tests/browser-windows/helpers/assertions.js
 
 В assertions.js проверяем заголовок тренажера и тексты трех открываемых страниц.
 
@@ -82,22 +94,48 @@ BrowserWindowsPage хранит локаторы трех кнопок и мет
 
 [Открыть готовый файл](../tests/browser-windows/helpers/assertions.js)
 
-## Файл 3 из 4. tests/browser-windows/helpers/functions_browser_windows.js
+## Файл 3 из 6. tests/browser-windows/helpers/functions_browser_windows.js
 
-Три независимых флоу: runOpenNewTabCase(), runOpenNewWindowCase() и runOpenMessageCase().
+Один флоу для теста "Кнопка открывает новую вкладку".
 
-- Подключите login, BrowserWindowsPage и проверки из assertions.js.
-- Объявите три отдельные функции runOpenNewTabCase(page, test), runOpenNewWindowCase(page, test), runOpenMessageCase(page, test).
-- В каждой функции три шага: войти и открыть тренажер, нажать соответствующую кнопку, проверить ее результат.
+- Подключите login, BrowserWindowsPage и ассерты этой проверки.
+- Объявите функцию runOpenNewTabCase(page, test). В начале войдите в аккаунт и откройте тренажер.
+- Шаг 2. Открыть новую вкладку.
+- Шаг 3. Проверить новую вкладку.
+- В конце каждого шага добавьте await page.waitForTimeout(3000).
 
 [Открыть готовый файл](../tests/browser-windows/helpers/functions_browser_windows.js)
 
-## Файл 4 из 4. tests/browser-windows/browser-windows.spec.js
+## Файл 4 из 6. tests/browser-windows/helpers/functions_open_new_window.js
 
-В одной спеке три независимых теста, по одному для каждой кнопки.
+Один флоу для теста "Кнопка открывает новое окно".
 
-- Импортируйте test и три функции из хелпера.
-- В test.describe("Окна браузера") объявите три отдельные test(). В каждом вызовите свою функцию с await.
+- Подключите login, BrowserWindowsPage и ассерты этой проверки.
+- Объявите функцию runOpenNewWindowCase(page, test). В начале войдите в аккаунт и откройте тренажер.
+- Шаг 2. Открыть новое окно.
+- Шаг 3. Проверить новое окно.
+- В конце каждого шага добавьте await page.waitForTimeout(3000).
+
+[Открыть готовый файл](../tests/browser-windows/helpers/functions_open_new_window.js)
+
+## Файл 5 из 6. tests/browser-windows/helpers/functions_open_message.js
+
+Один флоу для теста "Кнопка открывает сообщение".
+
+- Подключите login, BrowserWindowsPage и ассерты этой проверки.
+- Объявите функцию runOpenMessageCase(page, test). В начале войдите в аккаунт и откройте тренажер.
+- Шаг 2. Открыть сообщение.
+- Шаг 3. Проверить сообщение.
+- В конце каждого шага добавьте await page.waitForTimeout(3000).
+
+[Открыть готовый файл](../tests/browser-windows/helpers/functions_open_message.js)
+
+## Файл 6 из 6. tests/browser-windows/browser-windows.spec.js
+
+Одна спека с 3 независимыми тестами, каждый вызывает функцию из своего файла.
+
+- Импортируйте test и каждую функцию из отдельного файла хелпера.
+- В test.describe("Окна браузера") объявите 3 отдельных test(). В каждом вызовите только соответствующую функцию с await.
 
 [Открыть готовый файл](../tests/browser-windows/browser-windows.spec.js)
 
