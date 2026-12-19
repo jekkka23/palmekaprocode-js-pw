@@ -1,16 +1,21 @@
 import { test } from "@playwright/test";
-// Из Playwright берем test. Через него здесь регистрируем группу, а во флоу именованные шаги.
-import { runBrowserWindowsCase } from "./helpers/functions_browser_windows.js";
-// В ./helpers/functions_browser_windows.js лежит флоу этого теста. Строки входа и проверок ищем там.
+// Подключаем test для объявления независимых тестов.
+import { runOpenNewTabCase, runOpenNewWindowCase, runOpenMessageCase } from "./helpers/functions_browser_windows.js";
+// Подключаем три флоу, по одному для каждой кнопки.
 
-test.describe("Окна и уведомления: новая вкладка", () => {
-  // Playwright покажет "Окна и уведомления: новая вкладка" как название группы в отчете.
-  test("кнопка открывает новую вкладку с текстом", async ({ page }) => {
-    // Playwright отдает этому тесту свою вкладку page. Флоу выполнит вход и проверки в ней.
-    await runBrowserWindowsCase(page, test);
-    // Передаем page и test в functions_browser_windows.js. await ждет завершения шагов флоу.
-    // В отчете Playwright свяжет ошибку внутри флоу с этим тестом и названием шага.
+test.describe("Окна браузера", () => {
+  test("Кнопка открывает новую вкладку", async ({ page }) => {
+    await runOpenNewTabCase(page, test);
+    // Выполняем флоу только для кнопки "Открыть новую вкладку".
   });
-  // Закрываем тест "кнопка открывает новую вкладку с текстом".
+
+  test("Кнопка открывает новое окно", async ({ page }) => {
+    await runOpenNewWindowCase(page, test);
+    // Выполняем флоу только для кнопки "Открыть новое окно".
+  });
+
+  test("Кнопка открывает сообщение", async ({ page }) => {
+    await runOpenMessageCase(page, test);
+    // Выполняем флоу только для кнопки "Открыть сообщение".
+  });
 });
-// Закрываем группу. Каждый тест получает свой результат в отчете.

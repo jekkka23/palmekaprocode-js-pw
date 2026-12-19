@@ -39,7 +39,7 @@
 
 ## Блок 6. UI: Окна и уведомления
 
-21. [Окна и уведомления: новая вкладка](lessons/21-ui-browser-windows.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-browser-windows)
+21. [Окна браузера: вкладка, окно и сообщение](lessons/21-ui-browser-windows.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-browser-windows)
 22. [Окна и уведомления: alert](lessons/22-ui-alerts.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-alerts)
 23. [Окна и уведомления: iframe](lessons/23-ui-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-frames)
 24. [Окна и уведомления: вложенные iframe](lessons/24-ui-nested-frames.md) - [урок на сайте](https://palmekaprocode.ru/courses/qa-auto-javascript/lessons/ui-nested-frames)

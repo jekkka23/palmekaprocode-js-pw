@@ -1,20 +1,28 @@
 import { expect } from "@playwright/test";
-// Импортируем expect из Playwright. Ниже он сравнивает данные из вкладки с ожиданиями флоу.
+// Подключаем expect для проверок Playwright.
 
 export async function assertPageOpen(screen) {
-  // После open() флоу передает screen с локаторами из browser_windows_page.js.
   await expect(screen.heading).toBeVisible();
-  // Ждем видимый h1 через screen.heading из browser_windows_page.js.
-  // При таймауте флоу покажет ошибку открытия экрана в первом шаге.
+  // Проверяем, что тренажер открыт.
 }
-// При ошибке флоу укажет "Шаг 1. Войти и открыть тренажер".
 
-export async function assertPopupContent(screen) {
-  // Вызывается из functions_browser_windows.js.
-  // Функция проверяет заголовок и абзац через локаторы, созданные в popup.
-  await expect(screen.popupHeading).toBeVisible();
-  // popupHeading был создан в openNewTab() внутри новой вкладки. Ждем появления ее заголовка.
-  await expect(screen.popupText).toBeVisible();
-  // Второй локатор там же ищет абзац со словами "отдельная страница". Видимость подтверждает его вывод.
+export async function assertNewTabContent(screen) {
+  await expect(screen.newTabHeading).toHaveText("Новая вкладка");
+  // Проверяем заголовок новой вкладки.
+  await expect(screen.newTabText).toHaveText("Это отдельная страница для проверки переключения вкладок.");
+  // Сравниваем текст вкладки целиком.
 }
-// При ошибке флоу укажет "Шаг 3. Проверить результат".
+
+export async function assertNewWindowContent(screen) {
+  await expect(screen.newWindowHeading).toHaveText("Новое окно");
+  // Проверяем заголовок нового окна.
+  await expect(screen.newWindowText).toHaveText("Проверьте размер, заголовок и возврат в исходное окно.");
+  // Сравниваем текст окна целиком.
+}
+
+export async function assertMessageContent(screen) {
+  await expect(screen.messageHeading).toHaveText("Учебное сообщение");
+  // Проверяем заголовок сообщения.
+  await expect(screen.messageText).toHaveText("Автотест должен найти этот текст в новом контексте браузера.");
+  // Сравниваем текст сообщения целиком.
+}

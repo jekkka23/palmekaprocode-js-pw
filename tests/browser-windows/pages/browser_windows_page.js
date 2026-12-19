@@ -25,7 +25,7 @@
 //   вкладку, сохраненные в свойствах этого же объекта.
 
 // page.waitForEvent() - Говорит Playwright, какое событие страницы ждать, и сразу возвращает Promise. Начинаем ждать до
-//   клика, который вызовет событие. После клика ставим await, чтобы получить результат. Для новой вкладки имя события -
+//   клика, который вызовет событие. После клика ставим await, чтобы получить результат. Для страницы, открытой кнопкой, имя события -
 //   "popup".
 
 // page.locator() - Создает правило, по которому Playwright найдет элемент на странице. Локатор можно объявить заранее,
@@ -35,40 +35,60 @@
 //   проверять его видимость несколько раз в пределах времени ожидания.
 
 export class BrowserWindowsPage {
-  // Этот класс используют флоу из functions_browser_windows.js.
-  // Каждый флоу создает объект страницы для своей вкладки.
   constructor(page) {
-    // Вызов new во флоу передает сюда вкладку page, которую Playwright создал для теста.
+    // Сохраняем исходную вкладку тренажера.
     this.page = page;
-    // Сохраняем вкладку в объекте. На ней open() выполнит переход, а локаторы будут искать элементы.
     this.heading = page.locator("xpath=//h1[text()='Окна браузера']");
-    // XPath выбирает h1 с точным текстом. Локатор хранит правило поиска.
-    // Ассерт первого шага применит его после перехода в тренажер.
-    this.newTab = page.locator("xpath=//button[@id='new-tab']");
-    // Кнопка new-tab откроет дочернюю вкладку. openNewTab() сначала подготовит ожидание popup.
+    // Локатор заголовка тренажера.
+    this.newTabButton = page.locator("xpath=//button[@id='new-tab']");
+    // Кнопка "Открыть новую вкладку".
+    this.newWindowButton = page.locator("xpath=//button[@id='new-window']");
+    // Кнопка "Открыть новое окно".
+    this.messageButton = page.locator("xpath=//button[@id='new-window-message']");
+    // Кнопка "Открыть сообщение".
   }
-  // Объект страницы готов. Ниже находятся методы, которые вызывает флоу.
+
   async open() {
-    // Флоу вызывает open() после login(page), чтобы продолжить в той же авторизованной вкладке.
     await this.page.goto("/practice/browser-windows");
-    // goto открывает указанный путь относительно baseURL из playwright.config.js.
-    // После перехода первый шаг флоу сверит заголовок.
+    // Открываем тренажер в исходной вкладке.
   }
-  // Возвращаем управление строке с вызовом в файле флоу.
+
   async openNewTab() {
-    // В functions_browser_windows.js этот метод открывает popup и сохраняет локаторы внутри новой вкладки.
     const popupPromise = this.page.waitForEvent("popup");
-    // До клика начинаем ждать popup у исходной вкладки page. popupPromise хранит будущее значение новой
-    // вкладки.
-    await this.newTab.click();
-    // Нажимаем new-tab. Этот клик создает событие, на которое уже подписались.
-    this.popup = await popupPromise;
-    // Забираем новую вкладку из popupPromise и сохраняем ее в this.popup.
-    this.popupText = this.popup.locator("xpath=//p[contains(text(), 'отдельная страница')]");
-    // Ищем абзац с фразой "отдельная страница" уже в this.popup. assertPopupContent() проверит его видимость.
-    this.popupHeading = this.popup.locator("xpath=//h1[text()='Новая вкладка']");
-    // Ищем h1 "Новая вкладка" в том же popup. Флоу передаст оба локатора в assertions.js.
+    // Начинаем ждать новую вкладку до клика.
+    await this.newTabButton.click();
+    // Нажимаем кнопку "Открыть новую вкладку".
+    const newTab = await popupPromise;
+    // Получаем объект Page новой вкладки.
+    this.newTabHeading = newTab.locator("xpath=//h1");
+    // Ищем заголовок в новой вкладке.
+    this.newTabText = newTab.locator("xpath=//p");
+    // Ищем текст в ней же.
   }
-  // Возвращаем управление строке с вызовом в файле флоу.
+
+  async openNewWindow() {
+    const popupPromise = this.page.waitForEvent("popup");
+    // Начинаем ждать новое окно до клика.
+    await this.newWindowButton.click();
+    // Нажимаем кнопку "Открыть новое окно".
+    const newWindow = await popupPromise;
+    // Playwright возвращает объект Page нового окна.
+    this.newWindowHeading = newWindow.locator("xpath=//h1");
+    // Ищем заголовок в новом окне.
+    this.newWindowText = newWindow.locator("xpath=//p");
+    // Ищем текст в нем же.
+  }
+
+  async openMessage() {
+    const popupPromise = this.page.waitForEvent("popup");
+    // Начинаем ждать страницу сообщения до клика.
+    await this.messageButton.click();
+    // Нажимаем кнопку "Открыть сообщение".
+    const message = await popupPromise;
+    // Получаем объект Page открывшегося сообщения.
+    this.messageHeading = message.locator("xpath=//h1");
+    // Ищем заголовок сообщения.
+    this.messageText = message.locator("xpath=//p");
+    // Ищем текст сообщения.
+  }
 }
-// Закрываем класс. Флоу получает доступ к локаторам и методам через объект страницы.

@@ -1,49 +1,87 @@
 import { login } from "../../helpers/login.js";
-// Общий вход лежит в tests/helpers/login.js. Флоу отдаст ему вкладку из спеки.
+// Подключаем общий вход под учебным аккаунтом.
 import { BrowserWindowsPage } from "../pages/browser_windows_page.js";
-// В browser_windows_page.js находятся локаторы и действия. Импортируем класс, чтобы связать их с вкладкой.
-import { assertPageOpen, assertPopupContent } from "./assertions.js";
-// В assertions.js лежат проверки для шагов этого флоу. Здесь подключаем assertPageOpen, assertPopupContent.
+// Подключаем локаторы и действия тренажера.
+import { assertPageOpen, assertNewTabContent, assertNewWindowContent, assertMessageContent } from "./assertions.js";
+// Подключаем проверки тренажера и трех открываемых страниц.
 
-export async function runBrowserWindowsCase(page, test) {
-  // Эту функцию вызывает browser-windows.spec.js. Она получает вкладку page и test для именованных шагов.
+export async function runOpenNewTabCase(page, test) {
   const screen = new BrowserWindowsPage(page);
-  // Создаем screen из вкладки теста. Конструктор BrowserWindowsPage в browser_windows_page.js добавляет
-  // локаторы.
+  // Создаем объект тренажера для вкладки этого теста.
 
   await test.step("Шаг 1. Войти и открыть тренажер", async () => {
-    // Playwright объединяет вход и открытие экрана под одним названием в отчете.
-    // Внешний await дожидается завершения всего шага.
     await login(page);
-    // В tests/helpers/login.js выполняется вход во вкладке из спеки. await ждет, пока откроется кабинет.
+    // Входим под учебным аккаунтом.
     await screen.open();
-    // Метод open() из browser_windows_page.js переводит эту же вкладку на тренажер. Затем проверим открытый
-    // экран.
+    // Открываем тренажер.
     await assertPageOpen(screen);
-    // Передаем объект страницы в assertions.js. Там ждут заголовок через его heading.
-    // Если он не появится, первый шаг остановится здесь.
+    // Проверяем заголовок тренажера.
     console.log("Шаг 1. Войти и открыть тренажер - выполнено");
-    // Лог подтверждает, что вход выполнен и найден заголовок нужного тренажера.
   });
-  // Закрываем шаг. Дальше флоу продолжит работу в этой же вкладке.
 
-  await test.step("Шаг 2. Открыть дочернюю вкладку", async () => {
-    // В отчете это действие видно отдельно от входа. Следующие строки выполняются внутри этого шага.
+  await test.step("Шаг 2. Открыть новую вкладку", async () => {
     await screen.openNewTab();
-    // Метод ищем в browser_windows_page.js. Он открывает popup и сохраняет локаторы внутри новой вкладки.
-    console.log("Шаг 2. Открыть дочернюю вкладку - выполнено");
-    // Лог появится после завершения openNewTab(). Результат действия проверяет отдельный ассерт.
+    // Нажимаем кнопку "Открыть новую вкладку" и получаем открывшуюся страницу.
+    console.log("Шаг 2. Открыть новую вкладку - выполнено");
   });
-  // Закрываем шаг. Дальше флоу продолжит работу в этой же вкладке.
 
-  await test.step("Шаг 3. Проверить результат", async () => {
-    // Этот шаг берет состояние после предыдущих действий. Имя шага будет видно рядом с ошибкой проверки.
-    await assertPopupContent(screen);
-    // В assertions.js эта функция проверяет заголовок и абзац через локаторы, созданные в popup.
-    // Если ассерт упадет, ошибку ищем внутри "Шаг 3. Проверить результат".
-    console.log("Шаг 3. Проверить результат - выполнено");
-    // Лог появится, когда assertPopupContent() из assertions.js завершится успешно.
+  await test.step("Шаг 3. Проверить новую вкладку", async () => {
+    await assertNewTabContent(screen);
+    // Проверяем заголовок и текст открывшейся страницы.
+    console.log("Шаг 3. Проверить новую вкладку - выполнено");
   });
-  // Закрываем последний шаг проверки.
 }
-// Завершаем флоу. После успешных шагов управление возвращается в browser-windows.spec.js.
+
+export async function runOpenNewWindowCase(page, test) {
+  const screen = new BrowserWindowsPage(page);
+  // Создаем объект тренажера для вкладки этого теста.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    await login(page);
+    // Входим под учебным аккаунтом.
+    await screen.open();
+    // Открываем тренажер.
+    await assertPageOpen(screen);
+    // Проверяем заголовок тренажера.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+  });
+
+  await test.step("Шаг 2. Открыть новое окно", async () => {
+    await screen.openNewWindow();
+    // Нажимаем кнопку "Открыть новое окно" и получаем открывшуюся страницу.
+    console.log("Шаг 2. Открыть новое окно - выполнено");
+  });
+
+  await test.step("Шаг 3. Проверить новое окно", async () => {
+    await assertNewWindowContent(screen);
+    // Проверяем заголовок и текст открывшейся страницы.
+    console.log("Шаг 3. Проверить новое окно - выполнено");
+  });
+}
+
+export async function runOpenMessageCase(page, test) {
+  const screen = new BrowserWindowsPage(page);
+  // Создаем объект тренажера для вкладки этого теста.
+
+  await test.step("Шаг 1. Войти и открыть тренажер", async () => {
+    await login(page);
+    // Входим под учебным аккаунтом.
+    await screen.open();
+    // Открываем тренажер.
+    await assertPageOpen(screen);
+    // Проверяем заголовок тренажера.
+    console.log("Шаг 1. Войти и открыть тренажер - выполнено");
+  });
+
+  await test.step("Шаг 2. Открыть сообщение", async () => {
+    await screen.openMessage();
+    // Нажимаем кнопку "Открыть сообщение" и получаем открывшуюся страницу.
+    console.log("Шаг 2. Открыть сообщение - выполнено");
+  });
+
+  await test.step("Шаг 3. Проверить сообщение", async () => {
+    await assertMessageContent(screen);
+    // Проверяем заголовок и текст открывшейся страницы.
+    console.log("Шаг 3. Проверить сообщение - выполнено");
+  });
+}
